@@ -120,9 +120,9 @@ RSpec.configure do |config|
   #config.include CommonHelper::Helpers, :type => :controller
   #config.include CommonHelper::Helpers, :type => :model
   #
-  config.before(:each, type: :controller) do
-    api_response_format
-    stub_network_calls_that_get_data_for_points
-  end
+  #config.before(:each, type: :controller) do
+  #  api_response_format
+  #  stub_network_calls_that_get_data_for_points
+  #end
   
 end
