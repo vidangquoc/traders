@@ -1,5 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe Trader, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it { is_expected.to validate_presence_of(:nickname) }
+  it { is_expected.to validate_uniqueness_of(:nickname).case_insensitive }
 end
