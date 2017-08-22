@@ -1,1 +1,1 @@
-chrome.tabs.executeScript(null, {file: 'bridge.js'});
+chrome.tabs.executeScript(null, {file: 'javascripts/bridge.js'});

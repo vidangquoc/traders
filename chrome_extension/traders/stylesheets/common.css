@@ -1,0 +1,83 @@
+.ex-well {
+    min-height: 20px;
+    margin-bottom: 20px;
+    background-color: rgb(245, 245, 245);
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 1px inset;
+    padding: 19px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(227, 227, 227);
+    border-image: initial;
+    border-radius: 4px;
+}
+
+.ex-btn-primary {
+    color: rgb(255, 255, 255);
+    background-color: rgb(51, 122, 183);
+    border-color: rgb(46, 109, 164);
+}
+
+.ex-btn {
+    display: inline-block;
+    margin-bottom: 0px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.42857;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    touch-action: manipulation;
+    cursor: pointer;
+    user-select: none;
+    background-image: none;
+    padding: 6px 12px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
+    border-image: initial;
+    border-radius: 4px;
+}
+
+.ex-table {
+  border-collapse: collapse !important;
+}
+.ex-table td,
+.ex-table th {
+  background-color: #fff !important;
+  text-align: left;
+}
+.ex-table {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.ex-table > thead > tr > th,
+.ex-table > thead > tr > td,
+.ex-table > tbody > tr > th,
+.ex-table > tbody > tr > td,
+.ex-table > tfoot > tr > th,
+.ex-table > tfoot > tr > td {
+  padding: 8px;
+  line-height: 1.42857;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+}
+.ex-table > thead > tr > th {
+  vertical-align: bottom;
+  border-bottom: 2px solid #ddd;
+}
+.ex-table > caption + thead > tr:first-child > th,
+.ex-table > caption + thead > tr:first-child > td,
+.ex-table > colgroup + thead > tr:first-child > th,
+.ex-table > colgroup + thead > tr:first-child > td,
+.ex-table > thead:first-child > tr:first-child > th,
+.ex-table > thead:first-child > tr:first-child > td {
+  border-top: 0;
+}
+.ex-table > tbody + tbody {
+  border-top: 2px solid #ddd;
+}
+.ex-table .ex-table {
+  background-color: #fff;
+}

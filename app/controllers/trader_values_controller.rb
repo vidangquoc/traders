@@ -5,12 +5,14 @@ class TraderValuesController < ApplicationController
     error_messages = []
     data = params[:data]
     
+    puts data.inspect
+    
     data.each do |item|
       
       begin
         
-        trader_nick = item['trader_nick']
-        date = Date.parse(item['date'])
+        trader_nick = item['nickname']
+        date = Date.parse(item['date']) rescue nil
         value = item['value']
         
         trader = Trader.find_by(nickname: trader_nick)
