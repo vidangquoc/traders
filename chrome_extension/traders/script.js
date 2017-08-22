@@ -1,34 +1,7 @@
 (function($){
   
   $(function(){
-    
-    insert_menu();
-    
-    //$('img').on('mouseover', function(){
-    //  var image_url = extract_image_url( decodeURIComponent( $(event.target).closest('a').attr('href') ) );
-    //  if(image_url !== '')
-    //  {
-    //    $('body').data('current_image_url', image_url);
-    //    var top = $(this).offset().top;
-    //    var left = $(this).offset().left;
-    //    $('#context_menu').css({top: top, left: left}).show();
-    //  }
-    //  else
-    //  {
-    //    $('body').data('current_image_url', '');
-    //    $('#context_menu').hide();
-    //  }
-    //});
-    //
-    //$('body').delegate('#add_button', 'click', function(){
-    //  
-    //  if(document.referrer)
-    //  {
-    //    window.open( document.referrer + '?added_image_url=' + encodeURIComponent( $('body').data('current_image_url') ) );   
-    //  }
-    //  
-    //});
-    
+    //insert_menu();
   });
   
   window.insert_menu = function(){
@@ -36,5 +9,23 @@
       $( $.parseHTML(data) ).appendTo('body');
     });
   };
+  
+  window.parse_traders = function(){
+    var traders = [];
+    $('ui-table-body a.ui-table-row').each(function(){
+      var $row = $(this);
+      var nickname = $.trim( $row.find('div.table-first-name').html() );
+      var value = $.trim( $row.find('ui-table-body-slot ui-table-cell:nth-child(6) span.i-ptc-rate-value').html() );
+      value = extract_number(value);
+      traders.push({nickname: nickname, value: value});
+    });
+    return traders;
+  };
+  
+  window.extract_number = function(text){
+    var match = text.match(/[0-9]+\.?[0-9]+/) || ['0.0'];
+    return match[0];
+  };
+  
   
 })(jQuery);
