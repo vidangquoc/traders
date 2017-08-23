@@ -39,6 +39,7 @@ group :development, :test do
   gem 'shoulda-matchers', '~> 2.0', :require => false
   gem 'factory_girl_rails'
   gem 'database_cleaner'
+  gem "capistrano", "~> 3.9"
 end
 
 group :development do
