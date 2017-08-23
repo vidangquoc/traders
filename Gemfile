@@ -40,6 +40,9 @@ group :development, :test do
   gem 'factory_girl_rails'
   gem 'database_cleaner'
   gem "capistrano", "~> 3.9"
+  gem 'capistrano-rails'
+  gem 'capistrano-bundler'
+  gem 'capistrano-rvm'
 end
 
 group :development do
