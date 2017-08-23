@@ -54,6 +54,8 @@ Rails.application.routes.draw do
   #     resources :products
   #   end
   
+  root 'pages#home'
+  
   resource :trader_values, only: [] do
     post :add_values
   end
