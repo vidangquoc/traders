@@ -19,9 +19,9 @@
   //},
   "content_scripts": [
     {
-      "matches": ["*://*.etoro.com/*", "*://localhost/*"],
+      "matches": ["*://*.etoro.com/*", "*://*.trader.loc/*", "*://localhost/*"],
       "css": ["stylesheets/environment_indicator.css", "stylesheets/common.css", "stylesheets/traders.css"],
-      "js": ["javascripts/jquery.min.js", "javascripts/config.js", "javascripts/html_loader.js", "javascripts/traders.js"]
+      "js": ["javascripts/jquery.min.js", "javascripts/config.js", "javascripts/html_loader.js", "javascripts/portfolio.js"]
     }
   ],
   "web_accessible_resources": ["html/traders.html"]

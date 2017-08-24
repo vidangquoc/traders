@@ -1,1 +1,1 @@
-window.api_host = 'http://trader.loc';
+window.api_host = 'https://trader.loc';
