@@ -1,0 +1,25 @@
+.ex-evironment-btn {
+  color: rgb(255, 255, 255);
+  background-color: rgb(51, 122, 183);
+  border-color: rgb(46, 109, 164);
+}
+
+.ex-evironment-btn-prod {
+  color: #fff;
+  background-color: #f0ad4e;
+  border-color: #eea236;
+}
+
+.environment-indicator{
+  width: 100%;
+  background-color: rgb(51, 122, 183);
+  height: 0.2em;
+  margin-bottom: 0.2em;
+}
+
+.environment-indicator-prod{
+  width: 100%;
+  background-color: #f0ad4e;
+  height: 0.2em;
+  margin-bottom: 0.2em;
+}

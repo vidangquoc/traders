@@ -11,12 +11,6 @@
     border-radius: 4px;
 }
 
-.ex-btn-primary {
-    color: rgb(255, 255, 255);
-    background-color: rgb(51, 122, 183);
-    border-color: rgb(46, 109, 164);
-}
-
 .ex-btn {
     display: inline-block;
     margin-bottom: 0px;

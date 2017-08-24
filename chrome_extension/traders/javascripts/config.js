@@ -1,1 +1,1 @@
-window.api_host = 'http://localhost:3005';
+window.api_host = 'http://dev.trader.loc';

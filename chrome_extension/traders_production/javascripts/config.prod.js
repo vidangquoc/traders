@@ -1,0 +1,1 @@
+window.api_host = 'http://trader.loc';

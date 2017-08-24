@@ -8,11 +8,16 @@
   });
   
   window.show_traders = function(){
-    $.get(chrome.extension.getURL('/html/traders.html'), function(html) {
-      $container =$( $.parseHTML(html) );
-      $container.appendTo('body');
-      put_traders_on_list($container.find('tbody'));
-    });  
+    
+    load_and_parse_html('/html/traders.html', function($html){
+        $html.appendTo('body');
+        put_traders_on_list($html.find('tbody'));
+    });
+    //$.get(chrome.extension.getURL('/html/traders.html'), function(html) {
+    //  $container =$( $.parseHTML(html) );
+    //  $container.appendTo('body');
+    //  put_traders_on_list($container.find('tbody'));
+    //});  
   };
   
   var save_traders = function(){
