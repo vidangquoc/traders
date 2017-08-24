@@ -3,4 +3,6 @@ class Trader < ActiveRecord::Base
     :presence => true,
     :uniqueness => {:case_sensitive => false}
   }
+  
+  has_one :trader_value
 end

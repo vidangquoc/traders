@@ -5,20 +5,18 @@ class TraderValuesController < ApplicationController
     error_messages = []
     data = params[:data]
     
-    puts data.inspect
-    
     data.each do |item|
       
       begin
         
-        trader_nick = item['nickname']
+        trader_nickname = item['nickname']
         date = Date.parse(item['date']) rescue nil
         value = item['value']
         
-        trader = Trader.find_by(nickname: trader_nick)
+        trader = Trader.find_by(nickname: trader_nickname)
         
         if trader.nil?
-          trader = Trader.create!(nickname: trader_nick)
+          trader = Trader.create!(nickname: trader_nickname)
         end
         
         trader_value = TraderValue.find_by({trader_id: trader.id, in_date: date})
@@ -29,7 +27,7 @@ class TraderValuesController < ApplicationController
         end
         
       rescue Exception => e
-        error_messages.push( trader_nick + " : " + e.message )
+        error_messages.push( trader_nickname + " : " + e.message )
       end
     
     end

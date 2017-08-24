@@ -15,7 +15,7 @@ RSpec.describe TraderValuesController, type: :controller do
     
     it "creates traders and insert values" do
       
-      post :add_values, data: [{trader_nick: 'vidaica', date: '2017-8-20', value: '5000.02'}]
+      post :add_values, data: [{nickname: 'vidaica', date: '2017-8-20', value: '5000.02'}]
       
       trader = Trader.find_by(nickname: 'vidaica')
       expect(trader).not_to be nil
@@ -29,7 +29,7 @@ RSpec.describe TraderValuesController, type: :controller do
     it "does not create a new trader if one exists" do
       
       trader = FactoryGirl.create :trader, nickname: 'vidaica'
-      post :add_values, data: [{trader_nick: 'vidaica', date: '2017-8-20', value: '5000.02'}]
+      post :add_values, data: [{nickname: 'vidaica', date: '2017-8-20', value: '5000.02'}]
       
       expect(Trader.count).to be 1
       
@@ -44,7 +44,7 @@ RSpec.describe TraderValuesController, type: :controller do
       trader = FactoryGirl.create :trader, nickname: 'vidaica'
       trader_value = FactoryGirl.create :trader_value, trader_id: trader.id, in_date: '2017-08-20', the_value: '1000'
       
-      post :add_values, data: [{trader_nick: 'vidaica', date: '2017-8-20', value: '5000.02'}]
+      post :add_values, data: [{nickname: 'vidaica', date: '2017-8-20', value: '5000.02'}]
       
       expect(Trader.count).to be 1
       expect(TraderValue.count).to be 1
@@ -54,8 +54,8 @@ RSpec.describe TraderValuesController, type: :controller do
     
     it "creates the right number of value" do
       
-      post :add_values, data: [{trader_nick: 'vidaica', date: '2017-8-20', value: '5000.02'},
-                               {trader_nick: 'lamdaica', date: '2017-8-20', value: '100.000'}
+      post :add_values, data: [{nickname: 'vidaica', date: '2017-8-20', value: '5000.02'},
+                               {nickname: 'lamdaica', date: '2017-8-20', value: '100.000'}
                               ]
       
       expect(Trader.count).to be 2
@@ -64,8 +64,8 @@ RSpec.describe TraderValuesController, type: :controller do
     end
     
     it "returns error messages if data is invalid" do
-      post :add_values, data: [{trader_nick: 'vidaica', date: '', value: '5000.02'},
-                               {trader_nick: 'lamdaica', date: '2017-8-20', value: ''}
+      post :add_values, data: [{nickname: 'vidaica', date: '', value: '5000.02'},
+                               {nickname: 'lamdaica', date: '2017-8-20', value: ''}
                               ]
       
       expect(response.status).to eq 422
