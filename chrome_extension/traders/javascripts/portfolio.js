@@ -11,8 +11,8 @@
     });
   };
   
-  var save_traders = function(){
-    $('#save_traders_btn').prop('disabled', true);
+  var save_traders = function(event){
+    $(event.target).prop('disabled', true).html('Saving ...');
     var traders = parse_traders();
     $.ajax({
       url: window.api_host + '/trader_values/add_values',
@@ -29,7 +29,7 @@
         alert( error.responseText );
       }
     }).always(function(){
-      $('#save_traders_btn').prop('disabled', false);
+      $(event.target).prop('disabled', false).html('Save');
     });
   };
   
