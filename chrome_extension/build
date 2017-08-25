@@ -2,4 +2,6 @@ rm -rf traders_production
 cp -rf traders traders_production
 cp traders/javascripts/config.prod.js traders_production/javascripts/config.js
 cp traders/javascripts/html_loader.prod.js traders_production/javascripts/html_loader.js
-cp traders/images/icon.prod.png traders_production/images/icon.png
+cp traders/images/icon16.prod.png traders_production/images/icon16.png
+cp traders/images/icon48.prod.png traders_production/images/icon48.png
+cp traders/images/icon128.prod.png traders_production/images/icon128.png
