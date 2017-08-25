@@ -1,7 +1,7 @@
 class TraderValue < ActiveRecord::Base
   validates :trader_id, {
     :presence => true,
-    :uniqueness => true,
+    :uniqueness => { scope: :in_date },
   }
   validates :in_date, {
     :presence => true,
