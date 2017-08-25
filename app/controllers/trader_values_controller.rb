@@ -21,7 +21,7 @@ class TraderValuesController < ApplicationController
         
         trader_value = TraderValue.find_by({trader_id: trader.id, in_date: date})
         if trader_value
-          trader_value.update_attribute :the_value, value
+          trader_value.update! the_value: value
           trader_value.touch
         else
           TraderValue.create!({trader_id: trader.id, in_date: date, the_value: value})

@@ -56,8 +56,14 @@ Rails.application.routes.draw do
   
   root 'pages#home'
   
-  resource :trader_values, only: [] do
-    post :add_values
+  resources :trader_values, only: [] do
+    post :add_values, on: :collection
   end
+  
+  resources :traders, only: [] do
+    post :update, on: :collection
+  end
+  
+  get '/ex/:page' => 'pages#home'
   
 end
