@@ -1,17 +1,13 @@
 (function($){
   
-  $(function(){
-    $('body').delegate('#save_traders_btn', 'click', save_traders);
-    $('body').delegate('#close_traders_btn', 'click', function(){
-      $('#trader_list_container').remove();
-    });
-  });
-  
   window.show_traders = function(){
-    
     load_and_parse_html('/html/traders.html', function($html){
         $html.appendTo('body');
         put_traders_on_list($html.find('tbody'));
+        $html.find('.save_traders_btn').on('click', save_traders);
+        $html.find('.close_traders_btn').on('click', function(){
+          $html.remove();
+        });
     });
   };
   
