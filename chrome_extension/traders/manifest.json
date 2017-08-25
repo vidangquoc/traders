@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Traders",
   "description": "This extension is used to choose good traders to copy",
-  "version": "1.1",
+  "version": "1.0",
   //"background": {"scripts": ["jquery.min.js"]},
   "browser_action": {
     "default_icon": "images/icon.png",
@@ -20,7 +20,7 @@
   "content_scripts": [
     {
       "matches": ["*://*.etoro.com/*", "*://*.trader.loc/*", "*://localhost/*"],
-      "css": ["stylesheets/environment_indicator.css", "stylesheets/common.css", "stylesheets/traders.css"],
+      "css": ["stylesheets/environment_indicator.css", "stylesheets/common.css", "stylesheets/portfolio.css"],
       "js": ["javascripts/jquery.min.js", "javascripts/config.js", "javascripts/html_loader.js", "javascripts/portfolio.js"]
     }
   ],
