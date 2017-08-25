@@ -1,0 +1,1 @@
+mysqldump traders > /home/vidaica/projects/traders/traders.sql
