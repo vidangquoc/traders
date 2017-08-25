@@ -1,8 +1,7 @@
 (function($){
   
   window.show_traders = function(){
-    alert('going to show');
-    load_and_parse_html('/html/traders.html', function($html){
+    load_and_parse_html('/html/portfolio.html', function($html){
         $html.appendTo('body');
         put_traders_on_list($html.find('tbody'));
         $html.find('.save_traders_btn').on('click', save_traders);

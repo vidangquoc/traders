@@ -24,5 +24,5 @@
       "js": ["javascripts/jquery.min.js", "javascripts/config.js", "javascripts/html_loader.js", "javascripts/portfolio.js"]
     }
   ],
-  "web_accessible_resources": ["html/traders.html"]
+  "web_accessible_resources": ["html/portfolio.html"]
 }
