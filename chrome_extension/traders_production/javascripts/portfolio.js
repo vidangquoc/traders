@@ -1,13 +1,13 @@
 (function($){
   
-  window.show_traders = function(){
+  window.show_portfolio_traders = function(){
     load_and_parse_html('/html/portfolio.html', function($html){
-        $html.appendTo('body');
-        put_traders_on_list($html.find('tbody'));
-        $html.find('.save_traders_btn').on('click', save_traders);
-        $html.find('.close_traders_btn').on('click', function(){
-          $html.remove();
-        });
+      $html.appendTo('body');
+      put_traders_on_list($html.find('tbody'));
+      $html.find('.save_traders_btn').on('click', save_traders);
+      $html.find('.close_traders_btn').on('click', function(){
+        $html.remove();
+      });
     });
   };
   
