@@ -9,12 +9,10 @@ class ApplicationController < ActionController::Base
   def backup_database
     if !request.get? && Rails.env.production?
       Log.debug('going to backup')
-      `./backup`
-      `cd /home/vidaica/projects/traders/`
-      `git add traders.sql`
-      `git commit -m "db backup at #{DateTime.now.strftime('%Y-%m-%d %H:%M:%S')}"`
-    else
-      Log.debug('not going to backup')
+      Log.debug(`./backup`)
+      Log.debug(`cd /home/vidaica/projects/traders/`)
+      Log.debug(`git add traders.sql`)
+      Log.debug(`git commit -m "db backup at #{DateTime.now.strftime('%Y-%m-%d %H:%M:%S')}"`)
     end
   end
   
