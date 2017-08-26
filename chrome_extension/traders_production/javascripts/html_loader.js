@@ -5,6 +5,7 @@
       $html = $( $.parseHTML(html) );
       $html.find('.environment-indicator').removeClass('environment-indicator').addClass('environment-indicator-prod');
       $html.find('.ex-evironment-btn').removeClass('ex-evironment-btn').addClass('ex-evironment-btn-prod');
+      $html.appendTo('body');
       callback($html);
     });
   };

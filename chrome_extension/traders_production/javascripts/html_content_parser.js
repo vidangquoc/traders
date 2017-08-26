@@ -1,0 +1,47 @@
+(function($){
+  
+  window.parse_traders_on_watch_lists = function(){
+    //return [{"nickname":"AnnieToro","risk_score":"6"},{"nickname":"filoki","risk_score":"2"},{"nickname":"Schmidtwin","risk_score":"5"},{"nickname":"stebliss","risk_score":"5"},{"nickname":"AlexPlesk","risk_score":"4"},{"nickname":"Mari22","risk_score":"6"},{"nickname":"szanka","risk_score":"2"},{"nickname":"isssso","risk_score":"3"},{"nickname":"vjeko5","risk_score":"5"},{"nickname":"6084330642","risk_score":"6"},{"nickname":"jaynemesis","risk_score":"5"},{"nickname":"Maximefsr7","risk_score":"6"},{"nickname":"Quantas","risk_score":"6"},{"nickname":"b4rk13","risk_score":"7"},{"nickname":"LMNRTYInvestment","risk_score":"6"},{"nickname":"shammad","risk_score":"4"},{"nickname":"Burundukchip","risk_score":"3"},{"nickname":"Alvindu13","risk_score":"4"},{"nickname":"Kepler36","risk_score":"6"},{"nickname":"MarcinWdowiak","risk_score":"4"},{"nickname":"nibs81","risk_score":"7"},{"nickname":"Davidedellaquila","risk_score":"8"},{"nickname":"deshan","risk_score":"7"},{"nickname":"plomesgate","risk_score":"7"},{"nickname":"Talky51","risk_score":"5"},{"nickname":"RobHansen","risk_score":"0"}];
+    var traders = [];
+    $('div.table-body.people div.table-row').each(function(){
+      var $row = $(this);
+      var nickname = $.trim( $row.find('div.user-info span.user-nickname').html() );
+      var $risk_label = $row.find('div.risks div.risk-label');
+      if( $risk_label.length > 0){
+        var matches = $risk_label.attr('class').match(/risk-(\d+)/);
+        if( matches && matches[1]){
+          traders.push({nickname: nickname, risk_score: matches[1]});
+        }
+      }
+    });
+    return traders;
+  };
+  
+  window.parse_traders_on_portfolio = function(){
+    //return [{"nickname":"MarcinWdowiak","date":"2017-8-22","value":"396.69"},{"nickname":"filoki","date":"2017-8-22","value":"399.80"},{"nickname":"vjeko5","date":"2017-8-22","value":"399.92"},{"nickname":"isssso","date":"2017-8-22","value":"399.97"},{"nickname":"Alvindu13","date":"2017-8-22","value":"400.00"},{"nickname":"Sparrow66","date":"2017-8-22","value":"400.00"},{"nickname":"6084330642","date":"2017-8-22","value":"400.01"},{"nickname":"Burundukchip","date":"2017-8-22","value":"400.03"},{"nickname":"AlexPlesk","date":"2017-8-22","value":"400.09"},{"nickname":"szanka","date":"2017-8-22","value":"400.12"},{"nickname":"shammad","date":"2017-8-22","value":"400.15"},{"nickname":"nibs81","date":"2017-8-22","value":"400.21"},{"nickname":"Schmidtwin","date":"2017-8-22","value":"400.22"},{"nickname":"b4rk13","date":"2017-8-22","value":"400.38"},{"nickname":"Kepler36","date":"2017-8-22","value":"400.42"},{"nickname":"stebliss","date":"2017-8-22","value":"400.79"},{"nickname":"LMNRTYInvestment","date":"2017-8-22","value":"400.87"},{"nickname":"jaynemesis","date":"2017-8-22","value":"400.94"},{"nickname":"Mari22","date":"2017-8-22","value":"402.10"},{"nickname":"Quantas","date":"2017-8-22","value":"402.63"},{"nickname":"Maximefsr7","date":"2017-8-22","value":"423.13"}];
+    var traders = [];
+    $('ui-table-body a.ui-table-row').each(function(){
+      var $row = $(this);
+      var nickname = $.trim( $row.find('div.table-first-name').html() );
+      var value = $.trim( $row.find('ui-table-body-slot ui-table-cell:nth-child(6) span.i-ptc-rate-value').html() );
+      value = extract_number(value);
+      traders.push({nickname: nickname, date: format_today(), value: value});
+    });
+    
+    return traders;
+  };
+  
+  var extract_number = function(text){
+    var match = text.match(/[0-9]+\.?[0-9]+/) || ['0.0'];
+    return match[0];
+  };
+  
+  var format_today = function(){
+    var today = new Date();
+    var day = today.getDate();
+    var month = today.getMonth() + 1;
+    var year = today.getFullYear();
+    return year + '-' + month + '-' + day;
+  };
+  
+})(jQuery);
