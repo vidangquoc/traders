@@ -13,6 +13,8 @@ class ApplicationController < ActionController::Base
       Log.debug(`cd /home/vidaica/projects/traders/`)
       Log.debug(`git add traders.sql`)
       Log.debug(`git commit -m "db backup at #{DateTime.now.strftime('%Y-%m-%d %H:%M:%S')}"`)
+    else
+      Log.debug('not going to backup')
     end
   end
   
