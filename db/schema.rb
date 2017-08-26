@@ -11,7 +11,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170825111350) do
+ActiveRecord::Schema.define(version: 20170826115604) do
+
+  create_table "trader_statistics", force: :cascade do |t|
+    t.integer  "trader_id",               limit: 4
+    t.date     "in_date"
+    t.integer  "risk_score",              limit: 4,  default: 0
+    t.float    "trades_per_week",         limit: 53, default: 0.0
+    t.float    "max_daily_drawdown",      limit: 53, default: 0.0
+    t.float    "max_weekly_drawdown",     limit: 53, default: 0.0
+    t.float    "max_yearly_drawdown",     limit: 53, default: 0.0
+    t.float    "avarage_holding_days",    limit: 53, default: 0.0
+    t.float    "profitable_week_percent", limit: 53, default: 0.0
+    t.datetime "created_at",                                       null: false
+    t.datetime "updated_at",                                       null: false
+  end
 
   create_table "trader_values", force: :cascade do |t|
     t.integer  "trader_id",  limit: 4
