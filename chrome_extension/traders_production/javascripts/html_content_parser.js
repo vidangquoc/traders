@@ -1,5 +1,27 @@
 (function($){
   
+  window.parse_trader_statistic = function(){
+    //return {"nickname":"filoki","in_date":"2017-8-26","risk_score":"3","max_daily_drawdown":-9.16,"max_weekly_drawdown":-9.16,"max_yearly_drawdown":-9.16,"trades_per_week":"20.46","avarage_holding_days":63.44,"profitable_week_percent":"63.03"};
+    var risk_score = parse_risk_score( $('div.performance-head-title .risk-label').attr('class') );
+    var max_daily_drawdown = parseFloat( $('.performance-menu .performance-percent:nth-child(2) span').html() );
+    var max_weekly_drawdown = parseFloat( $('.performance-menu .performance-percent:nth-child(3) span').html() );
+    var max_yearly_drawdown = parseFloat( $('.performance-menu .performance-percent:nth-child(4) span').html() );
+    var trades_per_week = $('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent').html();
+    var avarage_holding_days = parse_avarage_holding_days( $('.top-trade-colum:nth-child(3) .top-trade-profit .top-trade-profit-procent').html() );
+    var profitable_week_percent = extract_number($('.top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html());
+    return {
+      nickname: $.trim( $('.w-instrument-navigation-link-top-name').html() ),
+      in_date: format_today(),
+      risk_score: risk_score,
+      max_daily_drawdown: max_daily_drawdown,
+      max_weekly_drawdown: max_weekly_drawdown,
+      max_yearly_drawdown: max_yearly_drawdown,
+      trades_per_week: trades_per_week,
+      avarage_holding_days: avarage_holding_days,
+      profitable_week_percent: profitable_week_percent,
+    };
+  };
+  
   window.parse_traders_on_watch_lists = function(){
     //return [{"nickname":"AnnieToro","risk_score":"6"},{"nickname":"filoki","risk_score":"2"},{"nickname":"Schmidtwin","risk_score":"5"},{"nickname":"stebliss","risk_score":"5"},{"nickname":"AlexPlesk","risk_score":"4"},{"nickname":"Mari22","risk_score":"6"},{"nickname":"szanka","risk_score":"2"},{"nickname":"isssso","risk_score":"3"},{"nickname":"vjeko5","risk_score":"5"},{"nickname":"6084330642","risk_score":"6"},{"nickname":"jaynemesis","risk_score":"5"},{"nickname":"Maximefsr7","risk_score":"6"},{"nickname":"Quantas","risk_score":"6"},{"nickname":"b4rk13","risk_score":"7"},{"nickname":"LMNRTYInvestment","risk_score":"6"},{"nickname":"shammad","risk_score":"4"},{"nickname":"Burundukchip","risk_score":"3"},{"nickname":"Alvindu13","risk_score":"4"},{"nickname":"Kepler36","risk_score":"6"},{"nickname":"MarcinWdowiak","risk_score":"4"},{"nickname":"nibs81","risk_score":"7"},{"nickname":"Davidedellaquila","risk_score":"8"},{"nickname":"deshan","risk_score":"7"},{"nickname":"plomesgate","risk_score":"7"},{"nickname":"Talky51","risk_score":"5"},{"nickname":"RobHansen","risk_score":"0"}];
     var traders = [];
@@ -8,8 +30,8 @@
       var nickname = $.trim( $row.find('div.user-info span.user-nickname').html() );
       var $risk_label = $row.find('div.risks div.risk-label');
       if( $risk_label.length > 0){
-        var matches = $risk_label.attr('class').match(/risk-(\d+)/);
-        if( matches && matches[1]){
+        var risk_score = parse_risk_score( $risk_label.attr('class') );
+        if(risk_score){
           traders.push({nickname: nickname, risk_score: matches[1]});
         }
       }
@@ -42,6 +64,19 @@
     var month = today.getMonth() + 1;
     var year = today.getFullYear();
     return year + '-' + month + '-' + day;
+  };
+  
+  var parse_risk_score = function(class_string){
+    var matches = class_string.match(/risk-(\d+)/);
+    return matches[1];
+  };
+  
+  var parse_avarage_holding_days = function(text){
+    var avarage_holding_days = parseFloat( extract_number(text) );
+    if( text.indexOf('month') != -1 || text.indexOf('Month') != -1 ){
+      avarage_holding_days = avarage_holding_days*30;
+    }
+    return avarage_holding_days;
   };
   
 })(jQuery);

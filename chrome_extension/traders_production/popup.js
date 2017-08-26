@@ -4,6 +4,8 @@ chrome.extension.onRequest.addListener(function(request) {
     show_portfolio_traders(request.content.traders);
   }else if( page == 'watchlists' ){
     show_watch_lists_traders( request.content.traders );
+  }else if( page == 'trader_stats' ){
+    show_trader_statistic( request.content.trader_statistic );
   }
 });
 
