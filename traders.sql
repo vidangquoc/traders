@@ -34,8 +34,42 @@ CREATE TABLE `schema_migrations` (
 
 LOCK TABLES `schema_migrations` WRITE;
 /*!40000 ALTER TABLE `schema_migrations` DISABLE KEYS */;
-INSERT INTO `schema_migrations` VALUES ('20170820094003'),('20170820094139'),('20170825055638'),('20170825111350');
+INSERT INTO `schema_migrations` VALUES ('20170820094003'),('20170820094139'),('20170825055638'),('20170825111350'),('20170826115604');
 /*!40000 ALTER TABLE `schema_migrations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `trader_statistics`
+--
+
+DROP TABLE IF EXISTS `trader_statistics`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `trader_statistics` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `trader_id` int(11) DEFAULT NULL,
+  `in_date` date DEFAULT NULL,
+  `risk_score` int(11) DEFAULT '0',
+  `trades_per_week` double DEFAULT '0',
+  `max_daily_drawdown` double DEFAULT '0',
+  `max_weekly_drawdown` double DEFAULT '0',
+  `max_yearly_drawdown` double DEFAULT '0',
+  `avarage_holding_days` double DEFAULT '0',
+  `profitable_week_percent` double DEFAULT '0',
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `trader_statistics`
+--
+
+LOCK TABLES `trader_statistics` WRITE;
+/*!40000 ALTER TABLE `trader_statistics` DISABLE KEYS */;
+INSERT INTO `trader_statistics` VALUES (1,19,'2017-08-26',5,14.24,-6.07,-8.08,-13.35,91.29,100,'2017-08-26 15:34:19','2017-08-26 15:34:19'),(2,4,'2017-08-26',4,4.3,-7.24,-10.84,-16.87,83.4,85.71,'2017-08-26 15:35:10','2017-08-26 15:58:17');
+/*!40000 ALTER TABLE `trader_statistics` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -107,4 +141,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2017-08-26 17:37:08
+-- Dump completed on 2017-08-26 22:58:17
