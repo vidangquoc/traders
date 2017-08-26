@@ -24,22 +24,10 @@
   "content_scripts": [
     {
       "matches": ["*://*.etoro.com/*", "*://*.trader.loc/*", "*://localhost/*"],
-      "css": [
-        "stylesheets/environment_indicator.css",
-        "stylesheets/common.css",
-        "stylesheets/portfolio.css"
-      ],
       "js": [
         "javascripts/jquery.min.js",
-        "javascripts/config.js",
-        "javascripts/html_loader.js",
-        "javascripts/portfolio.js",
-        "javascripts/watch_lists.js"
+        "javascripts/html_content_parser.js"
       ]
     }
-  ],
-  "web_accessible_resources": [
-    "html/portfolio.html",
-    "html/watch_lists.html"
   ]
 }
