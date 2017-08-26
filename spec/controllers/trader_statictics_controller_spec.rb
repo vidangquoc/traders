@@ -1,0 +1,82 @@
+require 'rails_helper'
+
+RSpec.describe TraderStatisticsController, type: :controller do
+  
+  describe 'POST update_statistic' do
+    
+    before :each do
+      @statistic = {
+        nickname: 'vidaica',
+        in_date: '2017-8-25',
+        trades_per_week: '20.5',
+        max_daily_drawdown: '15.5',
+        max_weekly_drawdown: '20.5',
+        max_yearly_drawdown: '40.3',
+        avarage_holding_days: '10.2',
+        profitable_week_percent: '60.3',
+      }
+    end
+    
+    it "resposes with 200" do
+      post :update_statistic, statistic: @statistic
+      should respond_with 200
+    end
+    
+    it "creates the trader and insert values" do
+      
+      post :update_statistic, statistic: @statistic
+      
+      trader = Trader.find_by(nickname: 'vidaica')
+      expect(trader).not_to be nil
+      
+      trader_statistic = TraderStatistic.find_by(trader_id: trader.id)
+      expect(trader_statistic).not_to be nil
+      expect(trader_statistic.in_date.strftime("%Y-%m-%d")).to eq '2017-08-25'
+      expect(trader_statistic.trades_per_week.to_s).to eq @statistic[:trades_per_week]
+      expect(trader_statistic.max_daily_drawdown.to_s).to eq @statistic[:max_daily_drawdown]
+      expect(trader_statistic.max_weekly_drawdown.to_s).to eq @statistic[:max_weekly_drawdown]
+      expect(trader_statistic.max_yearly_drawdown.to_s).to eq @statistic[:max_yearly_drawdown]
+      expect(trader_statistic.avarage_holding_days.to_s).to eq @statistic[:avarage_holding_days]
+      expect(trader_statistic.profitable_week_percent.to_s).to eq @statistic[:profitable_week_percent]
+      
+    end
+    
+    it "does not create a new trader if one exists" do
+      
+      trader = FactoryGirl.create :trader, nickname: @statistic[:nickname]
+      post :update_statistic, statistic: @statistic
+      
+      expect(Trader.count).to be 1
+      
+      trader_statistic = TraderStatistic.find_by(trader_id: trader.id)
+      expect(trader_statistic).not_to be nil
+      expect(trader_statistic.in_date.strftime("%Y-%m-%d")).to eq '2017-08-25'
+       
+    end
+    
+    it "updates statistic record if one exists for the specified date" do
+      
+      trader = FactoryGirl.create :trader, nickname: @statistic[:nickname]
+      
+      existing_statistic = @statistic.except(:nickname)
+      existing_statistic[:trader_id] = trader.id
+      trader_statistic = FactoryGirl.create :trader_statistic, existing_statistic
+      
+      @statistic[:trades_per_week] = '100.1'
+      post :update_statistic, statistic: @statistic
+      
+      expect(Trader.count).to be 1
+      expect(TraderStatistic.count).to be 1
+      expect(trader_statistic.reload.trades_per_week.to_s).to eq '100.1'
+      
+    end
+    
+    it "returns error message if data is invalid" do
+      @statistic[:trades_per_week] = nil
+      post :update_statistic, statistic: @statistic
+      expect(response.status).to eq 422
+    end
+    
+  end
+
+end

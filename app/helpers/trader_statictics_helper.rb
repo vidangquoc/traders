@@ -1,0 +1,2 @@
+module TraderStaticticsHelper
+end

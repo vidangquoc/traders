@@ -64,6 +64,10 @@ Rails.application.routes.draw do
     post :update, on: :collection
   end
   
+  resources :trader_statistics, only: [] do
+    post :update_statistic, on: :collection
+  end
+  
   get '/ex/:page' => 'pages#home'
   
 end
