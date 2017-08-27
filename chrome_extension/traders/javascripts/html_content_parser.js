@@ -1,32 +1,38 @@
 (function($){
   
   window.parse_trader_statistic = function(){
-    //return {"nickname":"filoki","in_date":"2017-8-26","risk_score":"3","max_daily_drawdown":-9.16,"max_weekly_drawdown":-9.16,"max_yearly_drawdown":-9.16,"trades_per_week":"20.46","avarage_holding_days":63.44,"profitable_week_percent":"63.03"};
-    var rading_section_percents = parse_trading_section_percents();
-    return {
+    var trading_section_percents = parse_trading_section_percents();
+    var statistic = {
       nickname: $.trim( $('.w-instrument-navigation-link-top-name').html() ),
       in_date: format_today(),
-      risk_score: parse_risk_score( $('div.performance-head-title .risk-label').attr('class') ),
-      max_daily_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(2) span').html() ),
-      max_weekly_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(3) span').html() ),
-      max_yearly_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(4) span').html() ),
-      trades_per_week: $('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent').html(),
+      risk_score: parseInt( parse_risk_score( $('div.performance-head-title .risk-label').attr('class') ) ),
+      max_daily_drawdown: Math.abs( parseFloat( $('.performance-menu .performance-percent:nth-child(2) span').html()) ),
+      max_weekly_drawdown: Math.abs( parseFloat( $('.performance-menu .performance-percent:nth-child(3) span').html()) ),
+      max_yearly_drawdown: Math.abs( parseFloat( $('.performance-menu .performance-percent:nth-child(4) span').html()) ),
+      trades_per_week: parseFloat($('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent').html() ),
       avarage_holding_days: parse_avarage_holding_days(),
       profitable_week_percent: extract_number($('.top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html()),
       last_12_months_profit_in_percent: parseFloat( $('.head-info-stats-value-user').html() ),
       total_trades: parseInt($('.performance-total-trades').text(), 10),
       profitable_trades_in_percent: parseFloat($('.performance-chart-trading .top-trade-profit').text(), 10),
       avarage_profit_per_trade_in_percent: parseFloat($('.top-pie .top-trade-stat .positive').text(), 10),
-      avarage_loss_per_trade_in_percent: parseFloat($('.top-pie .top-trade-stat .negative').text(), 10),
-      trades_in_stocks_in_percent: rading_section_percents.stocks || 0,
-      trades_in_cryptos_in_percent: rading_section_percents.crypto || 0,
-      trades_in_currencies_in_percent: rading_section_percents.currencies || 0,
-      trades_in_commodities_in_percent: rading_section_percents.commodities || 0,
-      trades_in_indices_in_percent: rading_section_percents.indices || 0,
-      trades_in_people_in_percent: rading_section_percents.people || 0,
-      trades_in_etfs_in_percent: rading_section_percents.etfs || 0,
+      avarage_loss_per_trade_in_percent: Math.abs( parseFloat($('.top-pie .top-trade-stat .negative').text(), 10) ),
+      trades_in_stocks_in_percent: trading_section_percents.stocks || 0,
+      trades_in_cryptos_in_percent: trading_section_percents.crypto || 0,
+      trades_in_currencies_in_percent: trading_section_percents.currencies || 0,
+      trades_in_commodities_in_percent: trading_section_percents.commodities || 0,
+      trades_in_indices_in_percent: trading_section_percents.indices || 0,
+      trades_in_people_in_percent: trading_section_percents.people || 0,
+      trades_in_etfs_in_percent: trading_section_percents.etfs || 0,
       active_since: format_active_since_date( $('.performance-additional-stats .top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html() ),
-    };    
+    };
+    
+    //statistic = {"nickname":"plomesgate","in_date":"2017-8-27","risk_score":"8","max_daily_drawdown":80.68,"max_weekly_drawdown":80.68,"max_yearly_drawdown":80.68,"trades_per_week":"5.36","avarage_holding_days":"6.50","profitable_week_percent":"67.86","last_12_months_profit_in_percent":-75.96,"total_trades":300,"profitable_trades_in_percent":65,"avarage_profit_per_trade_in_percent":11.69,"avarage_loss_per_trade_in_percent":30.73,"trades_in_stocks_in_percent":0.33,"trades_in_cryptos_in_percent":13,"trades_in_currencies_in_percent":38.99,"trades_in_commodities_in_percent":18.67,"trades_in_indices_in_percent":5.33,"trades_in_people_in_percent":0,"trades_in_etfs_in_percent":23.66,"active_since":"2014-1-31","avg_profit_per_trade_among_all_trades":"-3.16"};
+    
+    statistic.avg_profit_per_trade_among_all_trades = calculate_avarage_profit_per_trade_among_all_trades(statistic);
+    statistic.profit_making_ability = calculate_profit_making_ability(statistic);
+    
+    return statistic;
   };
   
   window.parse_traders_on_watch_lists = function(){
@@ -60,6 +66,18 @@
     return traders;
   };
   
+  var calculate_avarage_profit_per_trade_among_all_trades = function(statistic){
+    var avg_profit = statistic.avarage_profit_per_trade_in_percent; // avarage profit per trade among profitable trades in percent
+    var avg_loss = statistic.avarage_loss_per_trade_in_percent; // avarage loss per trade among lost trades in percent
+    var profitable_trades = statistic.profitable_trades_in_percent; //profitable traders in percent
+    var avg_profit_per_trade_among_all_trades = ( avg_profit*profitable_trades - avg_loss*(100 - profitable_trades) )/100;
+    return avg_profit_per_trade_among_all_trades.toFixed(2);
+  };
+  
+  var calculate_profit_making_ability = function(statistic){
+    return (statistic.avg_profit_per_trade_among_all_trades*statistic.trades_per_week*statistic.risk_score).toFixed(2);
+  };
+  
   var extract_number = function(text){
     text = text || '';
     var match = text.match(/([0-9]+\.?[0-9]+)|([0-9]+)/) || ['0.0'];
@@ -71,6 +89,7 @@
   };
   
   var format_active_since_date = function(active_since_text){
+    active_since_text = active_since_text || '';
     active_since_tex = $.trim(active_since_text);
     var parts = active_since_text.split("/");
     var year = parseInt(parts[2], 10);
@@ -108,7 +127,7 @@
     }else if( text.indexOf('hour') != -1 || text.indexOf('Hour') != -1 ){
       avarage_holding_days = avarage_holding_days/24;
     }else{
-      avarage_holding_days = '';
+      avarage_holding_days = 0.0;
     }
     
     return avarage_holding_days.toFixed(2);
