@@ -2,56 +2,72 @@
   <table class='table table-stripped' >
     <thead>
       <tr>
-        <th style='min-width:14em'>
+        <th style='min-width:12em'>
           <button type='button' class='save_trader_statistic_btn btn ex-evironment-btn' > Save </button>
         </th>
-        <th style='min-width:7em' ></th>
+        <th style='min-width:8em' ></th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td>Trader</td>
         <td id="nickname"></td>
-      </tr>
+      </tr>      
       <tr>
-        <td>Date</td>
-        <td id="in_date" ></td>
+        <td>Profit Making Ability</td>
+        <td id="profit_making_ability" ></td>
       </tr>
       <tr>
         <td>Risk Score</td>
         <td id="risk_score" ></td>
       </tr>
       <tr>
-        <td>Last 12 Months Profit</td>
-        <td><span id="last_12_months_profit_in_percent"></span> %</td>
+        <td>Profit Per Trade (All)</td>
+        <td><span id='avg_profit_per_trade_among_all_trades'></span> %</td>
       </tr>
       <tr>
-        <td>Max Daily Drawdown</td>
-        <td id='max_daily_drawdown'></td>
+        <td>Trades Per Week</td>
+        <td id='trades_per_week' ></td>
       </tr>
       <tr>
-        <td>Max Weekly Drawdown</td>
-        <td id='max_weekly_drawdown' ></td>
+        <td>Avarage Holding Days</td>
+        <td id='avarage_holding_days' > </td>
       </tr>
       <tr>
-        <td>Max Yearly Drawdown</td>
-        <td id='max_yearly_drawdown' ></td>
-      </tr>
-      <tr>
-        <td>Total Traders</td>
+        <td>Total Trades</td>
         <td id='total_trades'></td>
+      </tr>
+      <tr>
+        <td>Profitable Weeks</td>
+        <td><span id='profitable_week_percent'></span> %</td>
       </tr>
       <tr>
         <td>Profitable Trades</td>
         <td><span id='profitable_trades_in_percent'></span> %</td>
       </tr>
       <tr>
-        <td>Avarage Profit Per Trade</td>
+        <td>Profit Per Trade</td>
         <td><span id='avarage_profit_per_trade_in_percent'></span> %</td>
       </tr>
       <tr>
-        <td>Avarage Loss Per Trade</td>
+        <td>Loss Per Trade</td>
         <td><span id='avarage_loss_per_trade_in_percent'></span> %</td>
+      </tr>      
+      <tr>
+        <td>Max Drawdowns (%)</td>
+        <td >
+          <span id='max_daily_drawdown' ></span><br/>
+          <span id='max_weekly_drawdown' ></span><br/>
+          <span id='max_yearly_drawdown' ></span>
+        </td>
+      </tr>
+      <tr>
+        <td>Last 12 Months Profit</td>
+        <td><span id="last_12_months_profit_in_percent"></span> %</td>
+      </tr>
+      <tr>
+        <td>Active Since</td>
+        <td id='active_since'></td>
       </tr>
       <tr>
         <td>Trades In Stocks</td>
@@ -80,22 +96,10 @@
       <tr>
         <td>Trades In ETFS</td>
         <td><span id='trades_in_etfs_in_percent'></span> %</td>
-      </tr>
+      </tr>            
       <tr>
-        <td>Trades Per Week</td>
-        <td id='trades_per_week' ></td>
-      </tr>
-      <tr>
-        <td>Avarage Holding Days</td>
-        <td id='avarage_holding_days' > </td>
-      </tr>
-      <tr>
-        <td>Profitable Weeks</td>
-        <td><span id='profitable_week_percent'></span> %</td>
-      </tr>
-      <tr>
-        <td>Active Since</td>
-        <td id='active_since'></td>
+        <td>Date</td>
+        <td id="in_date" ></td>
       </tr>
     </tbody>
   </table>
