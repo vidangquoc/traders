@@ -2,24 +2,30 @@
   
   window.parse_trader_statistic = function(){
     //return {"nickname":"filoki","in_date":"2017-8-26","risk_score":"3","max_daily_drawdown":-9.16,"max_weekly_drawdown":-9.16,"max_yearly_drawdown":-9.16,"trades_per_week":"20.46","avarage_holding_days":63.44,"profitable_week_percent":"63.03"};
-    var risk_score = parse_risk_score( $('div.performance-head-title .risk-label').attr('class') );
-    var max_daily_drawdown = parseFloat( $('.performance-menu .performance-percent:nth-child(2) span').html() );
-    var max_weekly_drawdown = parseFloat( $('.performance-menu .performance-percent:nth-child(3) span').html() );
-    var max_yearly_drawdown = parseFloat( $('.performance-menu .performance-percent:nth-child(4) span').html() );
-    var trades_per_week = $('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent').html();
-    var avarage_holding_days = parse_avarage_holding_days( $('.top-trade-colum:nth-child(3) .top-trade-profit .top-trade-profit-procent').html() );
-    var profitable_week_percent = extract_number($('.top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html());
+    var rading_section_percents = parse_trading_section_percents();
     return {
       nickname: $.trim( $('.w-instrument-navigation-link-top-name').html() ),
       in_date: format_today(),
-      risk_score: risk_score,
-      max_daily_drawdown: max_daily_drawdown,
-      max_weekly_drawdown: max_weekly_drawdown,
-      max_yearly_drawdown: max_yearly_drawdown,
-      trades_per_week: trades_per_week,
-      avarage_holding_days: avarage_holding_days,
-      profitable_week_percent: profitable_week_percent,
-    };
+      risk_score: parse_risk_score( $('div.performance-head-title .risk-label').attr('class') ),
+      max_daily_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(2) span').html() ),
+      max_weekly_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(3) span').html() ),
+      max_yearly_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(4) span').html() ),
+      trades_per_week: $('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent').html(),
+      avarage_holding_days: parse_avarage_holding_days( $('.performance-additional-stats .top-trade-colum:nth-child(3) .top-trade-profit-procent').html() ),
+      profitable_week_percent: extract_number($('.top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html()),
+      last_12_months_profit_in_percent: parseFloat( $('.head-info-stats-value-user').html() ),
+      total_trades: parseInt($('.performance-total-trades').text(), 10),
+      profitable_trades_in_percent: parseFloat($('.performance-chart-trading .top-trade-profit').text(), 10),
+      avarage_profit_per_trade_in_percent: parseFloat($('.top-pie .top-trade-stat .positive').text(), 10),
+      avarage_loss_per_trade_in_percent: parseFloat($('.top-pie .top-trade-stat .negative').text(), 10),
+      trades_in_stocks_in_percent: rading_section_percents.stocks,
+      trades_in_cryptos_in_percent: rading_section_percents.crypto,
+      trades_in_currencies_in_percent: rading_section_percents.currencies,
+      trades_in_commodities_in_percent: rading_section_percents.commodities,
+      trades_in_indices_in_percent: rading_section_percents.indices,
+      trades_in_people_in_percent: rading_section_percents.people,
+      trades_in_people_in_etfs: rading_section_percents.etfs
+    };    
   };
   
   window.parse_traders_on_watch_lists = function(){
@@ -54,6 +60,7 @@
   };
   
   var extract_number = function(text){
+    text = text || '';
     var match = text.match(/[0-9]+\.?[0-9]+/) || ['0.0'];
     return match[0];
   };
@@ -67,16 +74,35 @@
   };
   
   var parse_risk_score = function(class_string){
-    var matches = class_string.match(/risk-(\d+)/);
+    class_string = class_string || '';
+    var matches = class_string.match(/risk-(\d+)/) || [];
     return matches[1];
   };
   
   var parse_avarage_holding_days = function(text){
+    text = text || '';
     var avarage_holding_days = parseFloat( extract_number(text) );
+    console.log(text);
     if( text.indexOf('month') != -1 || text.indexOf('Month') != -1 ){
+      console.log('In here');
       avarage_holding_days = avarage_holding_days*30;
     }
     return avarage_holding_days;
+  };
+  
+  var parse_trading_section_percents = function(){
+    var section_percents = {};
+    $('.performance-trads-details .details').each(function(){
+      var section_text = $(this).find('span[class^=e-name]').text();
+      var percent = parseFloat($(this).find('.numbers').text(), 10);
+      var sections = ['crypto', 'currencies', 'commodities', 'stocks', 'people', 'indices', 'etfs'];
+      for( var section of sections ){
+        if( section_text.toLowerCase().indexOf(section) != -1 ){
+          section_percents[section] = percent;  
+        }
+      }
+    });
+    return section_percents;
   };
   
 })(jQuery);
