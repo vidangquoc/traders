@@ -101,8 +101,14 @@
     var avarage_holding_days = parseFloat(text, 10);
     if( text.indexOf('month') != -1 || text.indexOf('Month') != -1 ){
       avarage_holding_days = avarage_holding_days*30;
+    }else if( text.indexOf('week') != -1 || text.indexOf('Week') != -1 ){
+      avarage_holding_days = avarage_holding_days*7;
+    }else if( text.indexOf('day') != -1 || text.indexOf('Day') != -1 ){
+      avarage_holding_days = avarage_holding_days*1;
     }else if( text.indexOf('hour') != -1 || text.indexOf('Hour') != -1 ){
       avarage_holding_days = avarage_holding_days/24;
+    }else{
+      avarage_holding_days = '';
     }
     
     return avarage_holding_days.toFixed(2);
