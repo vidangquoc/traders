@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170826154230) do
+ActiveRecord::Schema.define(version: 20170827073233) do
 
   create_table "trader_statistics", force: :cascade do |t|
     t.integer  "trader_id",                           limit: 4
@@ -36,6 +36,8 @@ ActiveRecord::Schema.define(version: 20170826154230) do
     t.float    "trades_in_commodities_in_percent",    limit: 24
     t.float    "trades_in_indices_in_percent",        limit: 24
     t.float    "trades_in_people_in_percent",         limit: 24
+    t.float    "trades_in_etfs_in_percent",           limit: 24
+    t.date     "active_since"
   end
 
   create_table "trader_values", force: :cascade do |t|

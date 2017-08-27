@@ -99,4 +99,13 @@ class TraderStatistic < ActiveRecord::Base
     :numericality => true,
   }
   
+  validates :trades_in_etfs_in_percent, {
+    :presence => true,
+    :numericality => true,
+  }
+  
+  validates :active_since, {
+    :presence => true,
+  }
+  
 end

@@ -61,4 +61,9 @@ RSpec.describe TraderStatistic, type: :model do
   it { is_expected.to validate_presence_of(:trades_in_people_in_percent) }
   it { is_expected.to validate_numericality_of(:trades_in_people_in_percent) }
   
+  it { is_expected.to validate_presence_of(:trades_in_etfs_in_percent) }
+  it { is_expected.to validate_numericality_of(:trades_in_etfs_in_percent) }
+  
+  it { is_expected.to validate_presence_of(:active_since) }
+  
 end
