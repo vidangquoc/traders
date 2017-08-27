@@ -3,17 +3,28 @@ require 'rails_helper'
 RSpec.describe TraderStatisticsController, type: :controller do
   
   describe 'POST update_statistic' do
-    
+  
     before :each do
       @statistic = {
         nickname: 'vidaica',
         in_date: '2017-8-25',
-        trades_per_week: '20.5',
+        trades_per_week: '10.5',
         max_daily_drawdown: '15.5',
         max_weekly_drawdown: '20.5',
         max_yearly_drawdown: '40.3',
         avarage_holding_days: '10.2',
         profitable_week_percent: '60.3',
+        last_12_months_profit_in_percent: '45.5',
+        total_trades: 500,
+        profitable_trades_in_percent: '60.1',
+        avarage_profit_per_trade_in_percent: '15.2',
+        avarage_loss_per_trade_in_percent: '10.1',
+        trades_in_stocks_in_percent: '50.1',
+        trades_in_cryptos_in_percent: '20.1',
+        trades_in_currencies_in_percent: '10.1',
+        trades_in_commodities_in_percent: '5.1',
+        trades_in_indices_in_percent: '5.1',
+        trades_in_people_in_percent: '9.5',
       }
     end
     
@@ -38,7 +49,17 @@ RSpec.describe TraderStatisticsController, type: :controller do
       expect(trader_statistic.max_yearly_drawdown.to_s).to eq @statistic[:max_yearly_drawdown]
       expect(trader_statistic.avarage_holding_days.to_s).to eq @statistic[:avarage_holding_days]
       expect(trader_statistic.profitable_week_percent.to_s).to eq @statistic[:profitable_week_percent]
-      
+      expect(trader_statistic.last_12_months_profit_in_percent.to_s).to eq @statistic[:last_12_months_profit_in_percent]
+      expect(trader_statistic.total_trades.to_s).to eq @statistic[:total_trades]
+      expect(trader_statistic.profitable_trades_in_percent.to_s).to eq @statistic[:profitable_trades_in_percent]
+      expect(trader_statistic.avarage_profit_per_trade_in_percent.to_s).to eq @statistic[:avarage_profit_per_trade_in_percent]
+      expect(trader_statistic.avarage_loss_per_trade_in_percent.to_s).to eq @statistic[:avarage_loss_per_trade_in_percent]
+      expect(trader_statistic.trades_in_stocks_in_percent.to_s).to eq @statistic[:trades_in_stocks_in_percent]
+      expect(trader_statistic.trades_in_cryptos_in_percent.to_s).to eq @statistic[:trades_in_cryptos_in_percent]
+      expect(trader_statistic.trades_in_currencies_in_percent.to_s).to eq @statistic[:trades_in_currencies_in_percent]
+      expect(trader_statistic.trades_in_commodities_in_percent.to_s).to eq @statistic[:trades_in_commodities_in_percent]
+      expect(trader_statistic.trades_in_indices_in_percent.to_s).to eq @statistic[:trades_in_indices_in_percent]
+      expect(trader_statistic.trades_in_people_in_percent.to_s).to eq @statistic[:trades_in_people_in_percent]
     end
     
     it "does not create a new trader if one exists" do
