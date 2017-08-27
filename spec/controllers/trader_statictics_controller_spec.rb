@@ -15,7 +15,7 @@ RSpec.describe TraderStatisticsController, type: :controller do
         avarage_holding_days: '10.2',
         profitable_week_percent: '60.3',
         last_12_months_profit_in_percent: '45.5',
-        total_trades: 500,
+        total_trades: '500',
         profitable_trades_in_percent: '60.1',
         avarage_profit_per_trade_in_percent: '15.2',
         avarage_loss_per_trade_in_percent: '10.1',
@@ -24,7 +24,9 @@ RSpec.describe TraderStatisticsController, type: :controller do
         trades_in_currencies_in_percent: '10.1',
         trades_in_commodities_in_percent: '5.1',
         trades_in_indices_in_percent: '5.1',
-        trades_in_people_in_percent: '9.5',
+        trades_in_people_in_percent: '9.1',
+        trades_in_etfs_in_percent: '0.4',
+        active_since: '2015-8-20',
       }
     end
     
@@ -60,6 +62,8 @@ RSpec.describe TraderStatisticsController, type: :controller do
       expect(trader_statistic.trades_in_commodities_in_percent.to_s).to eq @statistic[:trades_in_commodities_in_percent]
       expect(trader_statistic.trades_in_indices_in_percent.to_s).to eq @statistic[:trades_in_indices_in_percent]
       expect(trader_statistic.trades_in_people_in_percent.to_s).to eq @statistic[:trades_in_people_in_percent]
+      expect(trader_statistic.trades_in_etfs_in_percent.to_s).to eq @statistic[:trades_in_etfs_in_percent]
+      expect(trader_statistic.active_since.strftime("%Y-%m-%d")).to eq '2015-08-20'
     end
     
     it "does not create a new trader if one exists" do

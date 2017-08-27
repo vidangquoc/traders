@@ -11,20 +11,21 @@
       max_weekly_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(3) span').html() ),
       max_yearly_drawdown: parseFloat( $('.performance-menu .performance-percent:nth-child(4) span').html() ),
       trades_per_week: $('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent').html(),
-      avarage_holding_days: parse_avarage_holding_days( $('.performance-additional-stats .top-trade-colum:nth-child(3) .top-trade-profit-procent').html() ),
+      avarage_holding_days: parse_avarage_holding_days(),
       profitable_week_percent: extract_number($('.top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html()),
       last_12_months_profit_in_percent: parseFloat( $('.head-info-stats-value-user').html() ),
       total_trades: parseInt($('.performance-total-trades').text(), 10),
       profitable_trades_in_percent: parseFloat($('.performance-chart-trading .top-trade-profit').text(), 10),
       avarage_profit_per_trade_in_percent: parseFloat($('.top-pie .top-trade-stat .positive').text(), 10),
       avarage_loss_per_trade_in_percent: parseFloat($('.top-pie .top-trade-stat .negative').text(), 10),
-      trades_in_stocks_in_percent: rading_section_percents.stocks,
-      trades_in_cryptos_in_percent: rading_section_percents.crypto,
-      trades_in_currencies_in_percent: rading_section_percents.currencies,
-      trades_in_commodities_in_percent: rading_section_percents.commodities,
-      trades_in_indices_in_percent: rading_section_percents.indices,
-      trades_in_people_in_percent: rading_section_percents.people,
-      trades_in_people_in_etfs: rading_section_percents.etfs
+      trades_in_stocks_in_percent: rading_section_percents.stocks || 0,
+      trades_in_cryptos_in_percent: rading_section_percents.crypto || 0,
+      trades_in_currencies_in_percent: rading_section_percents.currencies || 0,
+      trades_in_commodities_in_percent: rading_section_percents.commodities || 0,
+      trades_in_indices_in_percent: rading_section_percents.indices || 0,
+      trades_in_people_in_percent: rading_section_percents.people || 0,
+      trades_in_etfs_in_percent: rading_section_percents.etfs || 0,
+      active_since: format_active_since_date( $('.performance-additional-stats .top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html() ),
     };    
   };
   
@@ -61,15 +62,28 @@
   
   var extract_number = function(text){
     text = text || '';
-    var match = text.match(/[0-9]+\.?[0-9]+/) || ['0.0'];
+    var match = text.match(/([0-9]+\.?[0-9]+)|([0-9]+)/) || ['0.0'];
     return match[0];
   };
   
   var format_today = function(){
-    var today = new Date();
-    var day = today.getDate();
-    var month = today.getMonth() + 1;
-    var year = today.getFullYear();
+    return format_date( new Date() );
+  };
+  
+  var format_active_since_date = function(active_since_text){
+    active_since_tex = $.trim(active_since_text);
+    var parts = active_since_text.split("/");
+    var year = parseInt(parts[2], 10);
+    var month = parseInt(parts[1], 10);
+    var day = parseInt(parts[0], 10);
+    var active_since_date = new Date(year, month - 1, day);
+    return format_date(active_since_date);
+  };
+  
+  var format_date = function(date){
+    var day = date.getDate();
+    var month = date.getMonth() + 1;
+    var year = date.getFullYear();
     return year + '-' + month + '-' + day;
   };
   
@@ -79,15 +93,19 @@
     return matches[1];
   };
   
-  var parse_avarage_holding_days = function(text){
-    text = text || '';
-    var avarage_holding_days = parseFloat( extract_number(text) );
-    console.log(text);
+  var parse_avarage_holding_days = function(){
+    
+    var text = $('.performance-additional-stats .top-trade-colum:nth-child(3) .top-trade-profit-procent').html();
+    text = text || '0';
+    
+    var avarage_holding_days = parseFloat(text, 10);
     if( text.indexOf('month') != -1 || text.indexOf('Month') != -1 ){
-      console.log('In here');
       avarage_holding_days = avarage_holding_days*30;
+    }else if( text.indexOf('hour') != -1 || text.indexOf('Hour') != -1 ){
+      avarage_holding_days = avarage_holding_days/24;
     }
-    return avarage_holding_days;
+    
+    return avarage_holding_days.toFixed(2);
   };
   
   var parse_trading_section_percents = function(){
