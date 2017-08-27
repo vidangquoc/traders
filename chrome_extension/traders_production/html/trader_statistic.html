@@ -2,7 +2,7 @@
   <table class='table table-stripped' >
     <thead>
       <tr>
-        <th style='min-width:12em'>
+        <th style='min-width:14em'>
           <button type='button' class='save_trader_statistic_btn btn ex-evironment-btn' > Save </button>
         </th>
         <th style='min-width:7em' ></th>
@@ -21,7 +21,10 @@
         <td>Risk Score</td>
         <td id="risk_score" ></td>
       </tr>
-      
+      <tr>
+        <td>Last 12 Months Profit</td>
+        <td><span id="last_12_months_profit_in_percent"></span> %</td>
+      </tr>
       <tr>
         <td>Max Daily Drawdown</td>
         <td id='max_daily_drawdown'></td>
@@ -35,6 +38,50 @@
         <td id='max_yearly_drawdown' ></td>
       </tr>
       <tr>
+        <td>Total Traders</td>
+        <td id='total_trades'></td>
+      </tr>
+      <tr>
+        <td>Profitable Trades</td>
+        <td><span id='profitable_trades_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Avarage Profit Per Trade</td>
+        <td><span id='avarage_profit_per_trade_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Avarage Loss Per Trade</td>
+        <td><span id='avarage_loss_per_trade_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Trades In Stocks</td>
+        <td><span id='trades_in_stocks_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Trades In Cryptos</td>
+        <td><span id='trades_in_cryptos_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Trades In Currencies</td>
+        <td><span id='trades_in_currencies_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Trades In Commodities</td>
+        <td><span id='trades_in_commodities_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Trades In Indices</td>
+        <td><span id='trades_in_indices_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Trades In People</td>
+        <td><span id='trades_in_people_in_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Trades In ETFS</td>
+        <td><span id='trades_in_etfs_in_percent'></span> %</td>
+      </tr>
+      <tr>
         <td>Trades Per Week</td>
         <td id='trades_per_week' ></td>
       </tr>
@@ -44,7 +91,11 @@
       </tr>
       <tr>
         <td>Profitable Weeks</td>
-        <td><span id='profitable_week_percent' ></span> %</td>
+        <td><span id='profitable_week_percent'></span> %</td>
+      </tr>
+      <tr>
+        <td>Active Since</td>
+        <td id='active_since'></td>
       </tr>
     </tbody>
   </table>
