@@ -15,7 +15,7 @@
             <tr>
               <td><%= index + 1 %></td>
               <td><%= change.nickname %></td>
-              <td><%= change.value_change %></td>
+              <td><%= number_with_precision(change.value_change, :precision => 3) %></td>
             </tr>
           <% end %>
         </tbody>
@@ -37,7 +37,7 @@
             <tr>
               <td><%= index + 1 %></td>
               <td><%= change.nickname %></td>
-              <td><%= change.value_change %></td>
+              <td><%= number_with_precision(change.value_change, :precision => 3) %></td>
             </tr>
           <% end %>
         </tbody>
@@ -59,7 +59,7 @@
             <tr>
               <td><%= index + 1 %></td>
               <td><%= change.nickname %></td>
-              <td><%= change.value_change %></td>
+              <td><%= number_with_precision(change.value_change, :precision => 3) %></td>
             </tr>
           <% end %>
         </tbody>
@@ -81,7 +81,7 @@
             <tr>
               <td><%= index + 1 %></td>
               <td><%= change.nickname %></td>
-              <td><%= change.value_change %></td>
+              <td><%= number_with_precision(change.value_change, :precision => 3) %></td>
             </tr>
           <% end %>
         </tbody>
