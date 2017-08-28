@@ -1,0 +1,92 @@
+<div class='container-fluid'>
+  <div class='row'>
+    <div class='col-md-3'>
+      <h3>Three Days</h3>
+      <table class='table table-striped' style='width: auto'>
+        <!--<thead>
+          <tr>
+            <th style='width: 1.5em' ></th>
+            <th style='width: 12em'>Trader</th>
+            <th style='width: 7em' >Change</th>
+          </tr>
+        </thead>-->
+        <tbody>
+          <% @three_days_changes.each_with_index do |change, index| %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= change.nickname %></td>
+              <td><%= change.value_change %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class='col-md-3'>
+      <h3>One Week</h3>
+      <table class='table table-striped' style='width: auto'>
+        <!--<thead>
+          <tr>
+            <th style='width: 1.5em' ></th>
+            <th style='width: 12em'>Trader</th>
+            <th style='width: 7em' >Change</th>
+          </tr>
+        </thead>-->
+        <tbody>
+          <% @one_week_changes.each_with_index do |change, index| %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= change.nickname %></td>
+              <td><%= change.value_change %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class='col-md-3'>
+      <h3>Two Weeks</h3>
+      <table class='table table-striped' style='width: auto'>
+        <!--<thead>
+          <tr>
+            <th style='width: 1.5em' ></th>
+            <th style='width: 12em'>Trader</th>
+            <th style='width: 7em' >Change</th>
+          </tr>
+        </thead>-->
+        <tbody>
+          <% @two_weeks_changes.each_with_index do |change, index| %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= change.nickname %></td>
+              <td><%= change.value_change %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class='col-md-3'>
+      <h3>One Month</h3>
+      <table class='table table-striped' style='width: auto'>
+        <!--<thead>
+          <tr>
+            <th style='width: 1.5em' ></th>
+            <th style='width: 12em'>Trader</th>
+            <th style='width: 7em' >Change</th>
+          </tr>
+        </thead>-->
+        <tbody>
+          <% @one_month_changes.each_with_index do |change, index| %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= change.nickname %></td>
+              <td><%= change.value_change %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+  </div>
+</div>

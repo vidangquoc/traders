@@ -69,6 +69,6 @@ Rails.application.routes.draw do
   end
   
   get '/ex/:page' => 'pages#home'
-  get 'trader_performance' => 'pages#trader_performance'
+  get 'trader_performance' => 'trader_values#changes'
   
 end
