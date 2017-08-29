@@ -3,7 +3,6 @@
   var trader_statistic = {};
   
   window.show_trader_statistic = function(trader_statistic_from_webpage){
-    console.log(trader_statistic_from_webpage);
     trader_statistic = trader_statistic_from_webpage;
     load_and_parse_html('/html/trader_statistic.html', function($html){
       for (var property in trader_statistic) {
@@ -24,7 +23,7 @@
       dataType: 'json',
       data: JSON.stringify({statistic: trader_statistic}),
     }).done(function(){
-      
+      console.log('done');
     }).fail(function(error){
       if( error.responseJSON){
         alert( error.responseJSON.join("\n") );

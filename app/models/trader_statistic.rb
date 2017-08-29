@@ -108,4 +108,14 @@ class TraderStatistic < ActiveRecord::Base
     :presence => true,
   }
   
+  validates :avg_profit_per_trade_among_all_trades, {
+    :presence => true,
+    :numericality => true,
+  }
+  
+  validates :profit_potential_score, {
+    :presence => true,
+    :numericality => true,
+  }
+  
 end

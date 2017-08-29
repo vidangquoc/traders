@@ -27,10 +27,10 @@
       active_since: format_active_since_date( $('.performance-additional-stats .top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html() ),
     };
     
-    //statistic = {"nickname":"plomesgate","in_date":"2017-8-27","risk_score":"8","max_daily_drawdown":80.68,"max_weekly_drawdown":80.68,"max_yearly_drawdown":80.68,"trades_per_week":"5.36","avarage_holding_days":"6.50","profitable_week_percent":"67.86","last_12_months_profit_in_percent":-75.96,"total_trades":300,"profitable_trades_in_percent":65,"avarage_profit_per_trade_in_percent":11.69,"avarage_loss_per_trade_in_percent":30.73,"trades_in_stocks_in_percent":0.33,"trades_in_cryptos_in_percent":13,"trades_in_currencies_in_percent":38.99,"trades_in_commodities_in_percent":18.67,"trades_in_indices_in_percent":5.33,"trades_in_people_in_percent":0,"trades_in_etfs_in_percent":23.66,"active_since":"2014-1-31","avg_profit_per_trade_among_all_trades":"-3.16"};
-    
     statistic.avg_profit_per_trade_among_all_trades = calculate_avarage_profit_per_trade_among_all_trades(statistic);
     statistic.profit_potential_score = calculate_profit_potential_score(statistic);
+    
+    //console.log(JSON.stringify(statistic));
     
     return statistic;
   };

@@ -66,4 +66,10 @@ RSpec.describe TraderStatistic, type: :model do
   
   it { is_expected.to validate_presence_of(:active_since) }
   
+  it { is_expected.to validate_presence_of(:avg_profit_per_trade_among_all_trades) }
+  it { is_expected.to validate_numericality_of(:avg_profit_per_trade_among_all_trades) }
+  
+  it { is_expected.to validate_presence_of(:profit_potential_score) }
+  it { is_expected.to validate_numericality_of(:profit_potential_score) }
+  
 end
