@@ -6,8 +6,9 @@
           <th>Trader</th>
           <th>PP Score</th>
           <th>Last 12 M.</th>
-          <th>Drawdowns</th>
           <th>A.H. Days</th>
+          <th>Drawdowns</th>
+          <th>Risk</th>
         </tr>
       </thead>
       <tbody>
@@ -18,10 +19,11 @@
               <%= trader.profit_potential_score %> (<%= trader.avg_profit_per_trade_among_all_trades %> x <%= trader.trades_per_week %>)
             </td>
             <td><%= trader.last_12_months_profit_in_percent %></td>
+            <td><%= trader.avarage_holding_days %></td>
             <td>
               <%= trader.max_daily_drawdown %>|<%= trader.max_weekly_drawdown %>|<%= trader.max_yearly_drawdown %>
             </td>
-            <td><%= trader.avarage_holding_days %></td>
+            <td><%= trader.risk_score %></td>
           </tr>
         <% end %>
       </tbody>
