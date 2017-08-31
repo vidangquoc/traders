@@ -6,17 +6,17 @@
       nickname: $.trim( $('.w-instrument-navigation-link-top-name').html() ),
       in_date: format_today(),
       risk_score: parseInt( parse_risk_score( $('div.performance-head-title .risk-label').attr('class') ) ),
-      max_daily_drawdown: Math.abs( parseFloat( $('.performance-menu .performance-percent:nth-child(2) span').html()) ),
-      max_weekly_drawdown: Math.abs( parseFloat( $('.performance-menu .performance-percent:nth-child(3) span').html()) ),
-      max_yearly_drawdown: Math.abs( parseFloat( $('.performance-menu .performance-percent:nth-child(4) span').html()) ),
-      trades_per_week: parseFloat($('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent').html() ),
+      max_daily_drawdown: Math.abs( parseFloatNumber( $('.performance-menu .performance-percent:nth-child(2) span') ) ),
+      max_weekly_drawdown: Math.abs( parseFloatNumber( $('.performance-menu .performance-percent:nth-child(3) span') ) ),
+      max_yearly_drawdown: Math.abs( parseFloatNumber( $('.performance-menu .performance-percent:nth-child(4) span') ) ),
+      trades_per_week: parseFloatNumber( $('.top-trade-colum:nth-child(2) .top-trade-profit .top-trade-profit-procent') ),
       avarage_holding_days: parse_avarage_holding_days(),
       profitable_week_percent: extract_number($('.top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html()),
-      last_12_months_profit_in_percent: parseFloat( $('.head-info-stats-value-user').html() ),
+      last_12_months_profit_in_percent: parseFloatNumber( $('.head-info-stats-value-user') ),
       total_trades: parseInt($('.performance-total-trades').text(), 10),
-      profitable_trades_in_percent: parseFloat($('.performance-chart-trading .top-trade-profit').text(), 10),
-      avarage_profit_per_trade_in_percent: parseFloat($('.top-pie .top-trade-stat .positive').text(), 10),
-      avarage_loss_per_trade_in_percent: Math.abs( parseFloat($('.top-pie .top-trade-stat .negative').text(), 10) ),
+      profitable_trades_in_percent: parseFloatNumber($('.performance-chart-trading .top-trade-profit')),
+      avarage_profit_per_trade_in_percent: parseFloatNumber($('.top-pie .top-trade-stat .positive')),
+      avarage_loss_per_trade_in_percent: Math.abs( parseFloatNumber( $('.top-pie .top-trade-stat .negative') )),
       trades_in_stocks_in_percent: trading_section_percents.stocks || 0,
       trades_in_cryptos_in_percent: trading_section_percents.crypto || 0,
       trades_in_currencies_in_percent: trading_section_percents.currencies || 0,
@@ -137,7 +137,7 @@
     var section_percents = {};
     $('.performance-trads-details .details').each(function(){
       var section_text = $(this).find('span[class^=e-name]').text();
-      var percent = parseFloat($(this).find('.numbers').text(), 10);
+      var percent = parseFloatNumber($(this).find('.numbers'));
       var sections = ['crypto', 'currencies', 'commodities', 'stocks', 'people', 'indices', 'etfs'];
       for( var section of sections ){
         if( section_text.toLowerCase().indexOf(section) != -1 ){
@@ -146,6 +146,12 @@
       }
     });
     return section_percents;
+  };
+  
+  var parseFloatNumber = function($element){
+    var text = $element.text();
+    text = text.replace(',', '');
+    return parseFloat(text, 10);
   };
   
 })(jQuery);

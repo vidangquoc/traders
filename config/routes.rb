@@ -60,7 +60,7 @@ Rails.application.routes.draw do
     post :add_values, on: :collection
   end
   
-  resources :traders, only: [] do
+  resources :traders, only: [:index] do
     post :update, on: :collection
   end
   

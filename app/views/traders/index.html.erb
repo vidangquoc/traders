@@ -1,0 +1,24 @@
+<div class='container-fluid'>
+  <div class='row' >
+    <table class='table table-striped' >
+      <thead>
+        <tr>
+          <th>Trader</th>
+          <th>PP Score</th>
+          <th>A.H. Days</th>
+          <th>Last 12 M.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @traders.each do |trader| %>
+          <tr>
+            <td><%= trader.nickname %></td>
+            <td><%= trader.profit_potential_score %></td>
+            <td><%= trader.avarage_holding_days %></td>
+            <td><%= trader.last_12_months_profit_in_percent %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
