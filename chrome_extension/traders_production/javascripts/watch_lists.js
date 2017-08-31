@@ -26,6 +26,7 @@
       }else{
         alert( error.responseText );
       }
+      return false;
     }).always(function(){
       $(event.target).prop('disabled', false).html('Save');
     });

@@ -23,13 +23,13 @@
       dataType: 'json',
       data: JSON.stringify({statistic: trader_statistic}),
     }).done(function(){
-      console.log('done');
     }).fail(function(error){
       if( error.responseJSON){
         alert( error.responseJSON.join("\n") );
       }else{
         alert( error.responseText );
       }
+      return false;
     }).always(function(){
       $(event.target).prop('disabled', false).html('Save');
     });
