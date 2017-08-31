@@ -104,8 +104,14 @@ class TraderValuesController < ApplicationController
       ORDER BY changes.value_change DESC, nickname
     
     HEREDOC
+    
+    changes = TraderValue.find_by_sql(sql).to_a
+    avarage = changes.count > 0 ? changes.sum{|change| change.value_change.to_f}/changes.count.to_f : nil
 
-    return TraderValue.find_by_sql(sql).to_a
+    return {
+      changes: changes,
+      avarage: avarage
+    }
     
   end
   
