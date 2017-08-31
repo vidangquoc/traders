@@ -75,7 +75,7 @@
   };
   
   var calculate_profit_potential_score = function(statistic){
-    return (statistic.avg_profit_per_trade_among_all_trades*statistic.trades_per_week*statistic.risk_score).toFixed(2);
+    return (statistic.avg_profit_per_trade_among_all_trades*statistic.trades_per_week).toFixed(2);
   };
   
   var extract_number = function(text){
