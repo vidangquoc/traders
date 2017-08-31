@@ -118,4 +118,23 @@ class TraderStatistic < ActiveRecord::Base
     :numericality => true,
   }
   
+  def calculate_extra_statistics
+    self.update_attribute :avg_profit_per_trade_among_all_trades, calculate_avarage_profit_per_trade_among_all_trades
+    self.update_attribute :profit_potential_score, calculate_profit_potential_score
+  end
+  
+  private
+  
+  def calculate_avarage_profit_per_trade_among_all_trades
+    avg_profit = self.avarage_profit_per_trade_in_percent.to_f; # avarage profit per trade among profitable trades in percent
+    avg_loss = self.avarage_loss_per_trade_in_percent.to_f; # avarage loss per trade among lost trades in percent
+    profitable_trades = self.profitable_trades_in_percent.to_f; #profitable traders in percent
+    avg_profit_per_trade_among_all_trades = ( avg_profit*profitable_trades - avg_loss*(100 - profitable_trades) )/100;
+    return avg_profit_per_trade_among_all_trades.round(2)
+  end
+  
+  def calculate_profit_potential_score
+    (self.avg_profit_per_trade_among_all_trades.to_f*self.trades_per_week.to_f).round(2);
+  end
+  
 end
