@@ -49,15 +49,12 @@ class TraderValuesController < ApplicationController
       end_date = Date.yesterday
     end
       
-    three_days = end_date - 3.days
-    one_weeks = end_date - 1.week
-    two_weeks = end_date - 2.weeks
-    one_month = end_date - 1.month
-    
-    @three_days_changes = get_value_changes(three_days, end_date)
-    @one_week_changes = get_value_changes(one_weeks, end_date)
-    @two_weeks_changes = get_value_changes(two_weeks, end_date)
-    @one_month_changes = get_value_changes(one_month, end_date)
+    @changes = {
+      "Three Days" => get_value_changes(end_date - 3.days, end_date),
+      "One Week" => get_value_changes(end_date - 1.week, end_date),
+      "Two Week" => get_value_changes(end_date - 2.weeks, end_date),
+      "One Month" => get_value_changes(end_date - 1.month, end_date),
+    }
 
   end
   
@@ -66,9 +63,11 @@ class TraderValuesController < ApplicationController
   def get_value_changes(start_date, end_date)
     
     sql = <<-HEREDOC
-    
-      SELECT traders.nickname, changes.* from traders INNER JOIN
+      SELECT traders.nickname, changes.*, trader_statistics.risk_score, trader_statistics.profit_potential_score  FROM
+      traders
+      INNER JOIN
       (
+        #trader value changes
         SELECT 
           end_date_values.trader_id, 
           end_date_values.the_value AS end_value, 
@@ -83,7 +82,24 @@ class TraderValuesController < ApplicationController
           SELECT * FROM trader_values WHERE in_date = '#{start_date.to_date.to_s(:db)}'
         ) AS start_date_values ON end_date_values.trader_id = start_date_values.trader_id
       
-      ) AS changes ON traders.id = changes.trader_id
+      ) AS
+      
+      changes ON traders.id = changes.trader_id
+      
+      INNER JOIN
+      (
+        SELECT trader_statistics.* FROM
+        trader_statistics
+        INNER JOIN
+        (
+          SELECT trader_id, MAX(in_date) AS max_date FROM trader_statistics GROUP BY trader_id
+        )
+        AS
+        max_dates ON trader_statistics.trader_id = max_dates.trader_id
+        WHERE trader_statistics.in_date = max_dates.max_date
+      ) AS
+      
+      trader_statistics ON traders.id = trader_statistics.trader_id
       
       ORDER BY changes.value_change DESC, nickname
     
