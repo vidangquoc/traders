@@ -1,6 +1,7 @@
 (function($){
   
   window.parse_trader_statistic = function(){
+    //return {"nickname":"deshan","in_date":"2017-9-1","risk_score":7,"max_daily_drawdown":100,"max_weekly_drawdown":100,"max_yearly_drawdown":100,"trades_per_week":21.82,"avarage_holding_days":"0.44","profitable_week_percent":"59.84","last_12_months_profit_in_percent":-100,"total_trades":372,"profitable_trades_in_percent":66.13,"avarage_profit_per_trade_in_percent":14.88,"avarage_loss_per_trade_in_percent":36.85,"trades_in_stocks_in_percent":2.43,"trades_in_cryptos_in_percent":2.97,"trades_in_currencies_in_percent":68.3,"trades_in_commodities_in_percent":26.34,"trades_in_indices_in_percent":0,"trades_in_people_in_percent":0,"trades_in_etfs_in_percent":0,"active_since":"2009-10-27","avg_profit_per_trade_among_all_trades":"-2.64","profit_potential_score":"-57.60"};
     var trading_section_percents = parse_trading_section_percents();
     var statistic = {
       nickname: $.trim( $('.w-instrument-navigation-link-top-name').html() ),
@@ -30,7 +31,7 @@
     statistic.avg_profit_per_trade_among_all_trades = calculate_avarage_profit_per_trade_among_all_trades(statistic);
     statistic.profit_potential_score = calculate_profit_potential_score(statistic);
     
-    //console.log(JSON.stringify(statistic));
+    console.log(JSON.stringify(statistic));
     
     return statistic;
   };

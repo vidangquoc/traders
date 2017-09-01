@@ -95,8 +95,6 @@
       }
     });
     
-    console.log(traders);
-    
   };
   
   var build_performance_group_select_list = function(trader){

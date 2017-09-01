@@ -10,6 +10,9 @@
           $html.find('#' + property).html(trader_statistic[property]);
         }
       }
+      $html.find('#performance_group').html( build_performance_group_select_list() ).find('select').on('change', function(){
+        trader_statistic.performance_group = $(this).val();
+      });
       $html.find('.save_trader_statistic_btn').on('click', save_trader_statistic);
     });
   };
@@ -33,6 +36,29 @@
     }).always(function(){
       $(event.target).prop('disabled', false).html('Save');
     });
+  };
+  
+  var build_performance_group_select_list = function(){
+    
+    $select = $("<select>").addClass('form-control performance-group').css({width: 'auto'});
+    
+    var options = {
+      stellar: 'Stellar',
+      stable: 'Stable',
+      potential: 'Potential',
+      raising: 'Raising',
+    };
+    
+    $select.append( $("<option value=''>-- Group --</option>") );
+    
+    for(var prop in options){
+      if(options.hasOwnProperty(prop)){
+        $option = $('<option>').val(prop).html(options[prop]);
+        $select.append( $option );
+      }
+    }
+    
+    return $select;
   };
   
 })(jQuery);
