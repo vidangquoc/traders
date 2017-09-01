@@ -13,6 +13,9 @@
       $html.find('#performance_group').html( build_performance_group_select_list() ).find('select').on('change', function(){
         trader_statistic.performance_group = $(this).val();
       });
+      $('#risk_score').on('keyup', function(){
+        trader_statistic.risk_score = $(this).val();
+      });
       $html.find('.save_trader_statistic_btn').on('click', save_trader_statistic);
     });
   };
