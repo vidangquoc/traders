@@ -49,11 +49,14 @@
         }
       }
     });
+    
+    //console.log(JSON.stringify(traders));
+    
     return traders;
   };
   
   window.parse_traders_on_portfolio = function(){
-    //return [{"nickname":"MarcinWdowiak","date":"2017-8-22","value":"396.69"},{"nickname":"filoki","date":"2017-8-22","value":"399.80"},{"nickname":"vjeko5","date":"2017-8-22","value":"399.92"},{"nickname":"isssso","date":"2017-8-22","value":"399.97"},{"nickname":"Alvindu13","date":"2017-8-22","value":"400.00"},{"nickname":"Sparrow66","date":"2017-8-22","value":"400.00"},{"nickname":"6084330642","date":"2017-8-22","value":"400.01"},{"nickname":"Burundukchip","date":"2017-8-22","value":"400.03"},{"nickname":"AlexPlesk","date":"2017-8-22","value":"400.09"},{"nickname":"szanka","date":"2017-8-22","value":"400.12"},{"nickname":"shammad","date":"2017-8-22","value":"400.15"},{"nickname":"nibs81","date":"2017-8-22","value":"400.21"},{"nickname":"Schmidtwin","date":"2017-8-22","value":"400.22"},{"nickname":"b4rk13","date":"2017-8-22","value":"400.38"},{"nickname":"Kepler36","date":"2017-8-22","value":"400.42"},{"nickname":"stebliss","date":"2017-8-22","value":"400.79"},{"nickname":"LMNRTYInvestment","date":"2017-8-22","value":"400.87"},{"nickname":"jaynemesis","date":"2017-8-22","value":"400.94"},{"nickname":"Mari22","date":"2017-8-22","value":"402.10"},{"nickname":"Quantas","date":"2017-8-22","value":"402.63"},{"nickname":"Maximefsr7","date":"2017-8-22","value":"423.13"}];
+    return [{"nickname":"deshan","date":"2017-9-1","value":"435.97"},{"nickname":"6084330642","date":"2017-9-1","value":"421.17"},{"nickname":"jaynemesis","date":"2017-9-1","value":"417.26"},{"nickname":"Mari22","date":"2017-9-1","value":"416.34"},{"nickname":"LMNRTYInvestment","date":"2017-9-1","value":"412.87"},{"nickname":"stebliss","date":"2017-9-1","value":"412.52"},{"nickname":"Schmidtwin","date":"2017-9-1","value":"410.33"},{"nickname":"plomesgate","date":"2017-9-1","value":"409.61"},{"nickname":"Talky51","date":"2017-9-1","value":"408.38"},{"nickname":"Alvindu13","date":"2017-9-1","value":"409.63"},{"nickname":"MarcinWdowiak","date":"2017-9-1","value":"408.73"},{"nickname":"b4rk13","date":"2017-9-1","value":"406.25"},{"nickname":"nibs81","date":"2017-9-1","value":"405.05"},{"nickname":"Quantas","date":"2017-9-1","value":"405.32"},{"nickname":"Burundukchip","date":"2017-9-1","value":"400.33"},{"nickname":"AlexPlesk","date":"2017-9-1","value":"400.32"},{"nickname":"shammad","date":"2017-9-1","value":"399.91"},{"nickname":"isssso","date":"2017-9-1","value":"398.67"},{"nickname":"filoki","date":"2017-9-1","value":"398.17"},{"nickname":"vjeko5","date":"2017-9-1","value":"398.11"},{"nickname":"szanka","date":"2017-9-1","value":"397.96"},{"nickname":"Kepler36","date":"2017-9-1","value":"381.04"}];
     var traders = [];
     $('ui-table-body a.ui-table-row').each(function(){
       var $row = $(this);
@@ -62,6 +65,8 @@
       value = extract_number(value);
       traders.push({nickname: nickname, date: format_today(), value: value});
     });
+    
+    console.log(JSON.stringify(traders));
     
     return traders;
   };

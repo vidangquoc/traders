@@ -4,10 +4,6 @@ RSpec.describe TraderValuesController, type: :controller do
   
   describe 'POST add_values' do
     
-    before :each do
-      
-    end
-    
     it "resposes with 200" do
       post :add_values, data: []
       should respond_with 200

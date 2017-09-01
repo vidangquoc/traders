@@ -38,6 +38,10 @@ class TradersController < ApplicationController
     
   end
   
+  def monitored_traders
+    render json: Trader.where(is_monitored: true).to_a
+  end
+  
   private
   
   def find_traders(params = {})

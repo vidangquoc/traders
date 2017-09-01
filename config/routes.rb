@@ -61,7 +61,10 @@ Rails.application.routes.draw do
   end
   
   resources :traders, only: [:index] do
-    post :update, on: :collection
+    collection do
+      post :update
+      get :monitored_traders
+    end
   end
   
   resources :trader_statistics, only: [] do

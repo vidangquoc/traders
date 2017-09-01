@@ -51,4 +51,35 @@ RSpec.describe TradersController, type: :controller do
     
   end
   
+  describe 'GET monitored_traders' do
+    
+    before :each do
+      [
+        {nickname: 'monitored_1', is_monitored: true},
+        {nickname: 'monitored_2', is_monitored: true},
+        {nickname: 'monitored_3', is_monitored: true},
+        {nickname: 'un-monitored_1', is_monitored: false},
+        {nickname: 'un-monitored_2', is_monitored: false},
+        {nickname: 'un-monitored_3', is_monitored: false},
+      ].each do |trader|
+        FactoryGirl.create :trader, trader
+      end
+    end
+    
+    it "resposes with 200" do
+      get :monitored_traders
+      should respond_with 200
+    end
+    
+    it "returns all monitored traders" do
+      get :monitored_traders
+      traders = JSON.parse(response.body)
+
+      expect(traders.length).to eq 3
+      traders.each do |trader|
+        expect(trader['is_monitored']).to be true
+      end
+    end
+    
+  end
 end
