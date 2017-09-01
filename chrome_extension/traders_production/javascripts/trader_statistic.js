@@ -7,7 +7,12 @@
     load_and_parse_html('/html/trader_statistic.html', function($html){
       for (var property in trader_statistic) {
         if (trader_statistic.hasOwnProperty(property)) {
-          $html.find('#' + property).html(trader_statistic[property]);
+          $elem = $html.find('#' + property);
+          if( $elem.is('input') ){
+            $elem.val(trader_statistic[property]);
+          }else{
+            $elem.html(trader_statistic[property]);  
+          }
         }
       }
       $html.find('#performance_group').html( build_performance_group_select_list() ).find('select').on('change', function(){
