@@ -4,19 +4,25 @@ class TraderValuesController < ApplicationController
     
     error_messages = []
     data = params[:data]
+    trader_nicknames = []
     
     data.each do |item|
+      
       
       begin
         
         trader_nickname = item['nickname']
+        performance_group = item['performance_group']
         date = Date.parse(item['date']) rescue nil
         value = item['value']
+        trader_nicknames.push(trader_nickname);
         
         trader = Trader.find_by(nickname: trader_nickname)
         
         if trader.nil?
-          trader = Trader.create!(nickname: trader_nickname)
+          trader = Trader.create!(nickname: trader_nickname, is_monitored: true, performance_group: performance_group)
+        else
+          trader.update_attributes is_monitored: true, performance_group: performance_group
         end
         
         trader_value = TraderValue.find_by({trader_id: trader.id, in_date: date})
@@ -32,6 +38,8 @@ class TraderValuesController < ApplicationController
       end
     
     end
+  
+    Trader.where(['nickname NOT IN (?)', trader_nicknames]).update_all is_monitored: false  
   
     if error_messages.count == 0
       render json: {}

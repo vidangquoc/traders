@@ -39,6 +39,26 @@ RSpec.describe TraderValuesController, type: :controller do
        
     end
     
+    it "updates 'is_monitored' attribute of parent traders to true" do
+      trader = FactoryGirl.create :trader, nickname: 'vidaica', is_monitored: false
+      post :add_values, data: [{nickname: 'vidaica', date: '2017-8-20', value: '5000.02'}]
+      expect(trader.reload.is_monitored).to be true
+    end
+    
+    it "updates 'is_monitored' attribute of other traders to false " do
+      not_monitored_trader = FactoryGirl.create :trader, nickname: 'not_monitored', is_monitored: true
+      FactoryGirl.create :trader, nickname: 'vidaica', is_monitored: false
+      post :add_values, data: [{nickname: 'vidaica', date: '2017-8-20', value: '5000.02'}]
+      
+      expect(not_monitored_trader.reload.is_monitored).to be false
+    end
+    
+    it "can update performance group of traders" do
+      trader = FactoryGirl.create :trader, nickname: 'vidaica', performance_group: 'raising'
+      post :add_values, data: [{nickname: 'vidaica', performance_group: 'stellar', date: '2017-8-20', value: '5000.02'}]
+      expect(trader.reload.performance_group).to eq 'stellar'
+    end
+    
     it "updates value if one exist for the specified date" do
       
       trader = FactoryGirl.create :trader, nickname: 'vidaica'

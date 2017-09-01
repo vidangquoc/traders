@@ -1,5 +1,14 @@
 class Trader < ActiveRecord::Base
   
+  PERFORMANCE_GROUPS = {
+    'stellar' => 'Stellar',
+    'potential' => 'Potential',
+    'stable' => 'Stable',
+    'raising' => 'Raising',
+  }
+  
+  has_one :trader_value
+  
   validates :nickname, {
     :presence => true,
     :uniqueness => {:case_sensitive => false}
@@ -9,5 +18,8 @@ class Trader < ActiveRecord::Base
     :numericality => {allow_nil: true}
   }
   
-  has_one :trader_value
+  validates :performance_group, {
+    :inclusion => { :in => PERFORMANCE_GROUPS.keys.map(&:to_s), allow_nil: true }
+  }
+  
 end
