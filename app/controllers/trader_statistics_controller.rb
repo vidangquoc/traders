@@ -11,8 +11,9 @@ class TraderStatisticsController < ApplicationController
       in_date = Date.parse(statistic['in_date']) rescue nil
       
       trader = Trader.find_by(nickname: trader_nickname) || Trader.create!(nickname: trader_nickname)
+      trader.update_attribute :performance_group, statistic['performance_group']
       statistic['trader_id'] = trader.id
-      statistic = statistic.except(:nickname)
+      statistic = statistic.except(:nickname, :performance_group)
       
       trader_statistic = TraderStatistic.find_by({trader_id: trader.id, in_date: in_date})
       if trader_statistic
@@ -23,6 +24,7 @@ class TraderStatisticsController < ApplicationController
       end
       
     rescue Exception => e
+      puts e.message
       error_message = e.message;
     end
   

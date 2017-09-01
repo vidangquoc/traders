@@ -30,7 +30,7 @@
     statistic.avg_profit_per_trade_among_all_trades = calculate_avarage_profit_per_trade_among_all_trades(statistic);
     statistic.profit_potential_score = calculate_profit_potential_score(statistic);
     
-    //console.log(JSON.stringify(statistic));
+    console.log(JSON.stringify(statistic));
     
     return statistic;
   };
