@@ -1,7 +1,11 @@
 class TradersController < ApplicationController
   
   def index
-    @traders = find_traders
+    @search_params = {}
+    @search_params[:performance_group] = params[:performance_group]
+    @search_params[:max_risk] = params[:max_risk].to_i
+    @search_params[:max_avarage_holding_days] = params[:max_avarage_holding_days]
+    @traders = find_traders(@search_params)
   end
   
   def update
@@ -44,7 +48,12 @@ class TradersController < ApplicationController
   
   private
   
-  def find_traders(params = {})
+  def find_traders(search_params)
+    
+    conditions = ''
+    conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if search_params[:performance_group]
+    conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if @search_params[:max_risk] != -1
+    conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if search_params[:max_avarage_holding_days]
     
     sql = <<-HEREDOC
       SELECT traders.nickname, trader_statistics.*  FROM
@@ -64,9 +73,9 @@ class TradersController < ApplicationController
       
       trader_statistics ON traders.id = trader_statistics.trader_id
       
-      #WHERE trader_statistics.avarage_holding_days < 10
+      WHERE 1 #{conditions}
       
-      ORDER BY trader_statistics.profit_potential_score DESC
+      ORDER BY trader_statistics.avg_profit_per_trade_among_all_trades DESC
     
     HEREDOC
     
