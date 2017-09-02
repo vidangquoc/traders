@@ -51,9 +51,9 @@ class TradersController < ApplicationController
   def find_traders(search_params)
     
     conditions = ''
-    conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if search_params[:performance_group]
+    conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
     conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if @search_params[:max_risk] != -1
-    conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if search_params[:max_avarage_holding_days]
+    conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
     
     sql = <<-HEREDOC
       SELECT traders.nickname, trader_statistics.*  FROM

@@ -5,13 +5,14 @@
       <div class="form-group">
         <label>Group</label>
         <select name='performance_group' class='form-control' >
+          <option <%= option_val('', @search_params[:max_risk]) %> > -- Group -- </option>
           <% ['stellar', 'stable', 'potential', 'raising'].each do |group| %>
             <option <%= option_val(group, @search_params[:performance_group]) %> ><%= group.capitalize %></option>
           <% end %>
         </select>
       </div>
       <div class="form-group">
-        <label>Max Risk</label>
+        <label>M.Risk</label>
         <select name='max_risk' class='form-control' >
           <option <%= option_val(-1, @search_params[:max_risk]) %> > -- Max Risk -- </option>
           <% (1..10).each do |risk| %>
@@ -20,7 +21,7 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Max Holding Days</label>
+        <label>M.Holding Days</label>
         <%= @search_params['max_avarage_holding_days'] %>
         <input name='max_avarage_holding_days' value='<%= @search_params[:max_avarage_holding_days] %>' class='form-control' style='width: 4em' />
       </div>
