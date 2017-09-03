@@ -7,6 +7,8 @@ if( url.match(/portfolio/) ){
   request_content = {page: 'watchlists', traders: parse_traders_on_watch_lists()};
 }else if( url.match(/stats/) ){
   request_content = {page: 'trader_stats', trader_statistic: parse_trader_statistic()};
+}else if( url.match(/people\/results/) ){
+  bind_people_list_scroll();
 }
 
 chrome.extension.sendRequest({content: request_content});
