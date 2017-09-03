@@ -64,6 +64,7 @@ Rails.application.routes.draw do
     collection do
       post :update
       get :monitored_traders
+      get :all_nicknames
     end
   end
   
@@ -71,7 +72,7 @@ Rails.application.routes.draw do
     post :update_statistic, on: :collection
   end
   
-  get '/ex/:page' => 'pages#home'
+  get '/ex/:page/:section' => 'pages#home'
   get 'trader_performance' => 'trader_values#changes'
   
 end

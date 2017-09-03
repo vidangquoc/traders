@@ -24,9 +24,14 @@
   "content_scripts": [
     {
       "matches": ["*://*.etoro.com/*", "*://*.trader.loc/*", "*://localhost/*"],
+      "css": [
+        "stylesheets/content.css"
+      ],
       "js": [
         "javascripts/jquery.min.js",
-        "javascripts/html_content_parser.js"
+        "javascripts/config.js",
+        "javascripts/html_content_parser.js",
+        "javascripts/people_search.js"
       ]
     }
   ]

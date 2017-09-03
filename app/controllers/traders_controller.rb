@@ -11,7 +11,15 @@ class TradersController < ApplicationController
     @search_params[:sorting_order] = params[:sorting_order]
     
     @traders = find_traders(@search_params)
+    
+    if request.format.json?
+      render json: @traders and return
+    end
   
+  end
+
+  def all_nicknames
+    render json: find_traders().map(&:nickname);
   end
   
   def update
@@ -54,11 +62,11 @@ class TradersController < ApplicationController
   
   private
   
-  def find_traders(search_params)
+  def find_traders(search_params = {})
     
     conditions = ''
     conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
-    conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if @search_params[:max_risk] != 0
+    conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if search_params[:max_risk].to_i != 0
     conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
     conditions += " AND trader_statistics.last_12_months_profit_in_percent >= #{search_params[:min_last_12_month_profit]}" if !search_params[:min_last_12_month_profit].blank?
     
