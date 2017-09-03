@@ -1,45 +1,52 @@
 <div class='container-fluid'>
   <div class='row' >
     
-    <form class="form-inline" id='search_form'>
-      <div class="form-group">
-        <label>Group</label>
-        <select name='performance_group' class='form-control' >
-          <option <%= option_val('', @search_params[:max_risk]) %> > -- Group -- </option>
-          <% ['stellar', 'stable', 'potential', 'raising'].each do |group| %>
-            <option <%= option_val(group, @search_params[:performance_group]) %> ><%= group.capitalize %></option>
-          <% end %>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>M.Risk</label>
-        <select name='max_risk' class='form-control' >
-          <option <%= option_val(-1, @search_params[:max_risk]) %> > -- Max Risk -- </option>
-          <% (1..10).each do |risk| %>
-            <option <%= option_val(risk, @search_params[:max_risk]) %> ><%= risk %></option>
-          <% end %>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>M.Holding Days</label>
-        <%= @search_params['max_avarage_holding_days'] %>
-        <input name='max_avarage_holding_days' value='<%= @search_params[:max_avarage_holding_days] %>' class='form-control' style='width: 4em' />
-      </div>
-      <button type="submit" class="btn btn-primary">
-        <i class='glyphicon glyphicon-search'></i>
-      </button>
-    </form>
+    <div class='well' >
+      <form class="form-inline" id='search_form'>
+        <div class="form-group">
+          <label>Group</label>
+          <select name='performance_group' class='form-control' >
+            <option <%= option_val('', @search_params[:max_risk]) %> > -- Group -- </option>
+            <% ['stellar', 'stable', 'potential', 'raising'].each do |group| %>
+              <option <%= option_val(group, @search_params[:performance_group]) %> ><%= group.capitalize %></option>
+            <% end %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ma.Risk</label>
+          <select name='max_risk' class='form-control' >
+            <option <%= option_val(0, @search_params[:max_risk]) %> > -- Max Risk -- </option>
+            <% (1..10).each do |risk| %>
+              <option <%= option_val(risk, @search_params[:max_risk]) %> ><%= risk %></option>
+            <% end %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ma.Holding Days</label>
+          <input name='max_avarage_holding_days' value='<%= @search_params[:max_avarage_holding_days] %>' class='form-control' style='width: 4em' />
+        </div>
+        <div class="form-group">
+          <label>Mi.12 M.Profit</label>
+          <input name='min_last_12_month_profit' value='<%= @search_params[:min_last_12_month_profit] %>' class='form-control' style='width: 4em' />
+        </div>
+        <input type='hidden' id='sorted_column' name='sorted_column' value='nickname' />
+        <input type='hidden' id='sorting_order' name='sorting_order' value='up' />
+        <button type="submit" class="btn btn-primary">
+          <i class='glyphicon glyphicon-search'></i>
+        </button>
+      </form>
+    </div>
     
     <table class='table table-striped' >
       <thead>
         <tr>
-          <th>Trader</th>
-          <th>A.P. P.Trade</th>
-          <th>T P.Week</th>
-          <th>Last 12 M.</th>
-          <th>A.H. Days</th>
+          <%= sortable_th('Trader', 'nickname', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+          <%= sortable_th('A.P. P.Trade', 'avg_profit_per_trade_among_all_trades', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+          <%= sortable_th('T P.Week', 'trades_per_week', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+          <%= sortable_th('12 M.Profit', 'last_12_months_profit_in_percent', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+          <%= sortable_th('A.H. Days', 'avarage_holding_days', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
           <th>Drawdowns</th>
-          <th>Risk</th>
+          <%= sortable_th('Risk Score', 'risk_score', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
         </tr>
       </thead>
       <tbody>

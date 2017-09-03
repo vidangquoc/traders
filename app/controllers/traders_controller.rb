@@ -1,11 +1,17 @@
 class TradersController < ApplicationController
   
   def index
+    
     @search_params = {}
     @search_params[:performance_group] = params[:performance_group]
     @search_params[:max_risk] = params[:max_risk].to_i
     @search_params[:max_avarage_holding_days] = params[:max_avarage_holding_days]
+    @search_params[:min_last_12_month_profit] = params[:min_last_12_month_profit]
+    @search_params[:sorted_column] = params[:sorted_column]
+    @search_params[:sorting_order] = params[:sorting_order]
+    
     @traders = find_traders(@search_params)
+  
   end
   
   def update
@@ -52,8 +58,15 @@ class TradersController < ApplicationController
     
     conditions = ''
     conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
-    conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if @search_params[:max_risk] != -1
+    conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if @search_params[:max_risk] != 0
     conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
+    conditions += " AND trader_statistics.last_12_months_profit_in_percent >= #{search_params[:min_last_12_month_profit]}" if !search_params[:min_last_12_month_profit].blank?
+    
+    order = ''
+    if !search_params[:sorted_column].blank?
+      order += " ORDER BY #{search_params[:sorted_column]} "
+      order += search_params[:sorting_order] == 'up' ? 'ASC' : "DESC"
+    end
     
     sql = <<-HEREDOC
       SELECT traders.nickname, trader_statistics.*  FROM
@@ -75,7 +88,7 @@ class TradersController < ApplicationController
       
       WHERE 1 #{conditions}
       
-      ORDER BY trader_statistics.avg_profit_per_trade_among_all_trades DESC
+      #{order}
     
     HEREDOC
     
