@@ -29,13 +29,25 @@
           <label>Mi.12 M.Profit</label>
           <input name='min_last_12_month_profit' value='<%= @search_params[:min_last_12_month_profit] %>' class='form-control' style='width: 4em' />
         </div>
+        <div class="form-group">
+          <label>Mi. T P.Week</label>
+          <input name='min_traders_per_week' value='<%= @search_params[:min_traders_per_week] %>' class='form-control' style='width: 4em' />
+        </div>
+        <div class="form-group">
+          <label>Ma. D.Drawdown</label>
+          <input name='max_daily_drawdown' value='<%= @search_params[:max_daily_drawdown] %>' class='form-control' style='width: 4em' />
+        </div>
         <input type='hidden' id='sorted_column' name='sorted_column' value='<%= @search_params[:sorted_column] || 'avg_profit_per_trade_among_all_trades' %>' />
         <input type='hidden' id='sorting_order' name='sorting_order' value='<%= @search_params[:sorting_order] || 'up' %>' />
         <button type="submit" class="btn btn-primary">
           <i class='glyphicon glyphicon-search'></i>
         </button>
       </form>
+      <div style='margin-top: 0.5em'>
+        <a href="?performance_group=raising&max_risk=8&max_avarage_holding_days=7&min_last_12_month_profit=99&min_traders_per_week=2&max_daily_drawdown=10&sorted_column=last_12_months_profit_in_percent&sorting_order=down" >Best Raising</a>
+      </div>
     </div>
+    
     
     <table class='table table-striped' >
       <thead>
