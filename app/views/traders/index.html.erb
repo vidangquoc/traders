@@ -29,8 +29,8 @@
           <label>Mi.12 M.Profit</label>
           <input name='min_last_12_month_profit' value='<%= @search_params[:min_last_12_month_profit] %>' class='form-control' style='width: 4em' />
         </div>
-        <input type='hidden' id='sorted_column' name='sorted_column' value='nickname' />
-        <input type='hidden' id='sorting_order' name='sorting_order' value='up' />
+        <input type='hidden' id='sorted_column' name='sorted_column' value='<%= @search_params[:sorted_column] || 'avg_profit_per_trade_among_all_trades' %>' />
+        <input type='hidden' id='sorting_order' name='sorting_order' value='<%= @search_params[:sorting_order] || 'up' %>' />
         <button type="submit" class="btn btn-primary">
           <i class='glyphicon glyphicon-search'></i>
         </button>
