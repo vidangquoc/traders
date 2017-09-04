@@ -2,8 +2,7 @@ class Trader < ActiveRecord::Base
   
   PERFORMANCE_GROUPS = {
     'stellar' => 'Stellar',
-    'potential' => 'Potential',
-    'stable' => 'Stable',
+    'most_copied' => 'Most Copied',
     'raising' => 'Raising',
   }
   

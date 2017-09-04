@@ -51,10 +51,9 @@
     $select = $("<select>").addClass('form-control performance-group').css({width: 'auto'});
     
     var options = {
-      stellar: 'Stellar',
-      stable: 'Stable',
-      potential: 'Potential',
+      most_copied: 'Most Copied',
       raising: 'Raising',
+      stellar: 'Stellar',
     };
     
     $select.append( $("<option value=''>-- Group --</option>") );

@@ -72,4 +72,6 @@ RSpec.describe TraderStatistic, type: :model do
   it { is_expected.to validate_presence_of(:profit_potential_score) }
   it { is_expected.to validate_numericality_of(:profit_potential_score) }
   
+  it { is_expected.to validate_numericality_of(:number_of_copiers) }
+  
 end

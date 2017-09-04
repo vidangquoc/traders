@@ -118,6 +118,10 @@ class TraderStatistic < ActiveRecord::Base
     :numericality => true,
   }
   
+  validates :number_of_copiers, {
+    :numericality => true,
+  }
+  
   def calculate_extra_statistics
     self.update_attribute :avg_profit_per_trade_among_all_trades, calculate_avarage_profit_per_trade_among_all_trades
     self.update_attribute :profit_potential_score, calculate_profit_potential_score

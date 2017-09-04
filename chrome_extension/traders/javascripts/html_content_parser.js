@@ -26,12 +26,13 @@
       trades_in_people_in_percent: trading_section_percents.people || 0,
       trades_in_etfs_in_percent: trading_section_percents.etfs || 0,
       active_since: format_active_since_date( $('.performance-additional-stats .top-trade-colum:nth-child(4) .top-trade-profit .top-trade-profit-procent').html() ),
+      number_of_copiers: parseInt( $('div.performance-chart-copy .info-procents').text(), 10),
     };
     
     statistic.avg_profit_per_trade_among_all_trades = calculate_avarage_profit_per_trade_among_all_trades(statistic);
     statistic.profit_potential_score = calculate_profit_potential_score(statistic);
     
-    console.log(JSON.stringify(statistic));
+    //console.log(JSON.stringify(statistic));
     
     return statistic;
   };

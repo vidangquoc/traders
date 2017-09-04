@@ -29,7 +29,8 @@ RSpec.describe TraderStatisticsController, type: :controller do
         trades_in_etfs_in_percent: '0.4',
         active_since: '2015-8-20',
         avg_profit_per_trade_among_all_trades: '40.1',
-        profit_potential_score: '500.10',
+        profit_potential_score: '500.01',
+        number_of_copiers: '20',
       }
     end
     
@@ -68,8 +69,9 @@ RSpec.describe TraderStatisticsController, type: :controller do
       expect(trader_statistic.trades_in_people_in_percent.to_s).to eq @statistic[:trades_in_people_in_percent]
       expect(trader_statistic.trades_in_etfs_in_percent.to_s).to eq @statistic[:trades_in_etfs_in_percent]
       expect(trader_statistic.active_since.strftime("%Y-%m-%d")).to eq '2015-08-20'
-      expect(trader_statistic.avg_profit_per_trade_among_all_trades.to_s).to eq @statistic[:avarage_profit_per_trade_among_all_trades]
+      expect(trader_statistic.avg_profit_per_trade_among_all_trades.to_s).to eq @statistic[:avg_profit_per_trade_among_all_trades]
       expect(trader_statistic.profit_potential_score.to_s).to eq @statistic[:profit_potential_score]
+      expect(trader_statistic.number_of_copiers.to_s).to eq @statistic[:number_of_copiers]
     end
     
     it "does not create a new trader if one exists" do
@@ -89,7 +91,7 @@ RSpec.describe TraderStatisticsController, type: :controller do
       
       trader = FactoryGirl.create :trader, nickname: @statistic[:nickname]
       
-      existing_statistic = @statistic.except(:nickname)
+      existing_statistic = @statistic.except(:nickname, :performance_group)
       existing_statistic[:trader_id] = trader.id
       trader_statistic = FactoryGirl.create :trader_statistic, existing_statistic
       

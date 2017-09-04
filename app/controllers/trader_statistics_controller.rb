@@ -24,7 +24,6 @@ class TraderStatisticsController < ApplicationController
       end
       
     rescue Exception => e
-      puts e.message
       error_message = e.message;
     end
   

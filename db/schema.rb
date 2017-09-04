@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170901041953) do
+ActiveRecord::Schema.define(version: 20170904085335) do
 
   create_table "trader_statistics", force: :cascade do |t|
     t.integer  "trader_id",                             limit: 4
@@ -40,6 +40,7 @@ ActiveRecord::Schema.define(version: 20170901041953) do
     t.date     "active_since"
     t.float    "avg_profit_per_trade_among_all_trades", limit: 24
     t.float    "profit_potential_score",                limit: 24
+    t.integer  "number_of_copiers",                     limit: 4,  default: 0
   end
 
   create_table "trader_values", force: :cascade do |t|
