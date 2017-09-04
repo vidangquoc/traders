@@ -19,7 +19,7 @@ class TradersController < ApplicationController
   end
 
   def all_nicknames
-    render json: find_traders({:include_trade_in_people: true}).map(&:nickname);
+    render json: find_traders({include_trade_in_people: true}).map(&:nickname)
   end
   
   def update
