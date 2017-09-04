@@ -7,8 +7,8 @@
           <label>Group</label>
           <select name='performance_group' class='form-control' >
             <option <%= option_val('', @search_params[:max_risk]) %> > -- Group -- </option>
-            <% ['stellar', 'stable', 'potential', 'raising'].each do |group| %>
-              <option <%= option_val(group, @search_params[:performance_group]) %> ><%= group.capitalize %></option>
+            <% Trader::PERFORMANCE_GROUPS.each_pair do |group, name| %>
+              <option <%= option_val(group, @search_params[:performance_group]) %> ><%= name %></option>
             <% end %>
           </select>
         </div>
@@ -48,8 +48,9 @@
         </button>
       </form>
       <div style='margin-top: 0.5em'>
-        <a href="?performance_group=raising&max_risk=8&max_avarage_holding_days=7&min_last_12_month_profit=99&min_traders_per_week=2&max_daily_drawdown=10&min_avarage_profit_per_trade=5&sorted_column=last_12_months_profit_in_percent&sorting_order=down" >Best Raising</a>
-        | <a href="?performance_group=stellar&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=500&min_traders_per_week=4&max_daily_drawdown=30&min_avarage_profit_per_trade=10&sorted_column=avg_profit_per_trade_among_all_trades&sorting_order=down" >Best Stellar</a>
+        <a href="?performance_group=raising&max_risk=8&max_avarage_holding_days=7&min_last_12_month_profit=99&min_traders_per_week=2&max_daily_drawdown=10&min_avarage_profit_per_trade=5&sorted_column=last_12_months_profit_in_percent&sorting_order=down" >Raising</a>
+        | <a href="?performance_group=stellar&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=500&min_traders_per_week=4&max_daily_drawdown=30&min_avarage_profit_per_trade=10&sorted_column=avg_profit_per_trade_among_all_trades&sorting_order=down" >Stellar</a>
+        | <a href="?performance_group=most_copied&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=50&min_traders_per_week=3&max_daily_drawdown=15&min_avarage_profit_per_trade=2&sorted_column=number_of_copiers&sorting_order=down" >Most Copied</a>
       </div>
     </div>
     
@@ -64,6 +65,7 @@
           <%= sortable_th('A.H. Days', 'avarage_holding_days', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
           <th>Drawdowns</th>
           <%= sortable_th('Risk Score', 'risk_score', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+          <%= sortable_th('Copiers', 'number_of_copiers', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
         </tr>
       </thead>
       <tbody>
@@ -78,6 +80,7 @@
               <%= trader.max_daily_drawdown %>|<%= trader.max_weekly_drawdown %>|<%= trader.max_yearly_drawdown %>
             </td>
             <td><%= trader.risk_score %></td>
+            <td><%= trader.number_of_copiers %></td>
           </tr>
         <% end %>
       </tbody>
