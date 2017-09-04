@@ -64,7 +64,7 @@ class TradersController < ApplicationController
   
   def find_traders(search_params = {})
     
-    conditions = ''
+    conditions = " AND trader_statistics.trades_in_people_in_percent < 10 "
     conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
     conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if search_params[:max_risk].to_i != 0
     conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
