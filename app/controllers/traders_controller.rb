@@ -2,22 +2,20 @@ class TradersController < ApplicationController
   
   def index
     
-    @search_params = {}
-    @search_params[:performance_group] = params[:performance_group]
-    @search_params[:max_risk] = params[:max_risk].to_i
-    @search_params[:max_avarage_holding_days] = params[:max_avarage_holding_days]
-    @search_params[:min_last_12_month_profit] = params[:min_last_12_month_profit]
-    @search_params[:min_traders_per_week] = params[:min_traders_per_week]
-    @search_params[:max_daily_drawdown] = params[:max_daily_drawdown]
-    @search_params[:sorted_column] = params[:sorted_column] 
-    @search_params[:sorting_order] = params[:sorting_order]
-    
+    @search_params = params.slice(
+      :performance_group,
+      :max_risk,
+      :max_avarage_holding_days,
+      :min_last_12_month_profit,
+      :min_traders_per_week,
+      :max_daily_drawdown,
+      :min_avarage_profit_per_trade,
+      :sorted_column,
+      :sorting_order
+    )
+   
     @traders = find_traders(@search_params)
     
-    if request.format.json?
-      render json: @traders and return
-    end
-  
   end
 
   def all_nicknames
@@ -72,7 +70,8 @@ class TradersController < ApplicationController
     conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
     conditions += " AND trader_statistics.last_12_months_profit_in_percent >= #{search_params[:min_last_12_month_profit]}" if !search_params[:min_last_12_month_profit].blank?
     conditions += " AND trader_statistics.trades_per_week >= #{search_params[:min_traders_per_week]} " if !search_params[:min_traders_per_week].blank?
-    conditions += " AND trader_statistics.max_daily_drawdown <= #{search_params[:max_daily_drawdown]} " if !search_params[:max_daily_drawdown].blank? 
+    conditions += " AND trader_statistics.max_daily_drawdown <= #{search_params[:max_daily_drawdown]} " if !search_params[:max_daily_drawdown].blank?
+    conditions += " AND trader_statistics.avg_profit_per_trade_among_all_trades >= #{search_params[:min_avarage_profit_per_trade]} " if !search_params[:min_avarage_profit_per_trade].blank? 
     
     order = ''
     if !search_params[:sorted_column].blank?
