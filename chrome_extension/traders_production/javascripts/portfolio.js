@@ -103,8 +103,7 @@
     
     var options = {
       stellar: 'Stellar',
-      stable: 'Stable',
-      potential: 'Potential',
+      most_copied: 'Stable',
       raising: 'Raising',
     };
     
