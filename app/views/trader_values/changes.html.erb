@@ -11,7 +11,8 @@
               <th>Trader</th>
               <th>Change</th>
               <th>Risk</th>
-              <th>PP Score</th>
+              <th>P.Trade</th>
+              <th>Group</th>
             </tr>
           </thead>
           <tbody>
@@ -19,18 +20,19 @@
               <tr>
                 <td><%= index + 1 %></td>
                 <td><%= change.nickname %></td>
-                <td><%= number_with_precision(change.value_change, :precision => 3) %></td>
+                <td><%= number_with_precision(change.value_change, :precision => 2) %>%</td>
                 <td><%= change.risk_score %></td>
-                <td><%= change.profit_potential_score %></td>
+                <td><%= change.avg_profit_per_trade_among_all_trades %>%</td>
+                <td><%= change.performance_group %></td>
               </tr>
             <% end %>
             <% if ! data[:avarage].nil? %>
               <tr>
-                <td><em>Avarage</em></td>
                 <td></td>
                 <td></td>
                 <td></td>
-                <td><%= data[:avarage].round(2) %></td>
+                <td></td>
+                <td><%= data[:avarage].round(2) %>%</td>
               </tr>
             <% end %>
           </tbody>

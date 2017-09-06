@@ -8,7 +8,6 @@ class TraderValuesController < ApplicationController
     
     data.each do |item|
       
-      
       begin
         
         trader_nickname = item['nickname']
@@ -58,6 +57,7 @@ class TraderValuesController < ApplicationController
     end
       
     @changes = {
+      "One Day" => get_value_changes(end_date - 1.days, end_date),
       "Three Days" => get_value_changes(end_date - 3.days, end_date),
       "One Week" => get_value_changes(end_date - 1.week, end_date),
       "Two Week" => get_value_changes(end_date - 2.weeks, end_date),
@@ -71,7 +71,7 @@ class TraderValuesController < ApplicationController
   def get_value_changes(start_date, end_date)
     
     sql = <<-HEREDOC
-      SELECT traders.nickname, changes.*, trader_statistics.risk_score, trader_statistics.profit_potential_score  FROM
+      SELECT traders.nickname, traders.performance_group, changes.*, trader_statistics.*  FROM
       traders
       INNER JOIN
       (
