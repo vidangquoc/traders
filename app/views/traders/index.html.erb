@@ -51,6 +51,14 @@
         <% end %>
       </select>
     </div>
+    <div class="form-group">
+      <label>Monitored?</label>
+      <select name="is_monitored" class='form-control' >
+        <option value='' > -- Monitored? -- </option>
+        <option value='1' <%= @search_params[:is_monitored]== '1' ? 'selected' : '' %> >Yes</option>
+        <option value='0' <%= @search_params[:is_monitored]== '0' ? 'selected' : '' %> >No</option>
+      </select>
+    </div>
     <input type='hidden' id='sorted_column' name='sorted_column' value='<%= @search_params[:sorted_column] || 'avg_profit_per_trade_among_all_trades' %>' />
     <input type='hidden' id='sorting_order' name='sorting_order' value='<%= @search_params[:sorting_order] || 'up' %>' />
     

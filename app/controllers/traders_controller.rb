@@ -12,6 +12,7 @@ class TradersController < ApplicationController
       :max_yearly_drawdown,
       :min_avarage_profit_per_trade,
       :max_trades_in_cryptos_in_percent,
+      :is_monitored,
       :sorted_column,
       :sorting_order
     )
@@ -81,6 +82,7 @@ class TradersController < ApplicationController
     conditions = " AND trader_statistics.trades_in_people_in_percent < 10 " if search_params[:include_trade_in_people].blank?
     conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
     conditions += " AND traders.monitored_performance <>'#{search_params[:excluded_monitored_performance]}' " if !search_params[:excluded_monitored_performance].blank?
+    conditions += " AND traders.is_monitored = #{search_params[:is_monitored] == '1' ? 'TRUE' : 'FALSE' } " if !search_params[:is_monitored].blank?
     conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if search_params[:max_risk].to_i != 0
     conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
     conditions += " AND trader_statistics.last_12_months_profit_in_percent >= #{search_params[:min_last_12_month_profit]}" if !search_params[:min_last_12_month_profit].blank?
