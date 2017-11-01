@@ -1,92 +1,109 @@
-<div class='container-fluid'>
-  <div class='row' >
-    
-    <div class='well' >
-      <form class="form-inline" id='search_form'>
-        <div class="form-group">
-          <label>Group</label>
-          <select name='performance_group' class='form-control' >
-            <option <%= option_val('', @search_params[:max_risk]) %> > -- Group -- </option>
-            <% Trader::PERFORMANCE_GROUPS.each_pair do |group, name| %>
-              <option <%= option_val(group, @search_params[:performance_group]) %> ><%= name %></option>
-            <% end %>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Ma.Risk</label>
-          <select name='max_risk' class='form-control' >
-            <option <%= option_val(0, @search_params[:max_risk]) %> > -- Max Risk -- </option>
-            <% (1..10).each do |risk| %>
-              <option <%= option_val(risk, @search_params[:max_risk].to_i) %> ><%= risk %></option>
-            <% end %>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Ma.Holding Days</label>
-          <input name='max_avarage_holding_days' value='<%= @search_params[:max_avarage_holding_days] %>' class='form-control' style='width: 4em' />
-        </div>
-        <div class="form-group">
-          <label>Mi.12 M.Profit</label>
-          <input name='min_last_12_month_profit' value='<%= @search_params[:min_last_12_month_profit] %>' class='form-control' style='width: 4em' />
-        </div>
-        <div class="form-group">
-          <label>Mi. T P.Week</label>
-          <input name='min_traders_per_week' value='<%= @search_params[:min_traders_per_week] %>' class='form-control' style='width: 4em' />
-        </div>
-        <div class="form-group">
-          <label>Ma. D.Drawdown</label>
-          <input name='max_daily_drawdown' value='<%= @search_params[:max_daily_drawdown] %>' class='form-control' style='width: 4em' />
-        </div>
-        <div class="form-group">
-          <label>Mi.P P.Trade</label>
-          <input name='min_avarage_profit_per_trade' value='<%= @search_params[:min_avarage_profit_per_trade] %>' class='form-control' style='width: 4em' />
-        </div>
-        <input type='hidden' id='sorted_column' name='sorted_column' value='<%= @search_params[:sorted_column] || 'avg_profit_per_trade_among_all_trades' %>' />
-        <input type='hidden' id='sorting_order' name='sorting_order' value='<%= @search_params[:sorting_order] || 'up' %>' />
-        <button type="submit" class="btn btn-primary">
-          <i class='glyphicon glyphicon-search'></i>
-        </button>
-      </form>
-      <div style='margin-top: 0.5em'>
-        <a href="?performance_group=raising&max_risk=8&max_avarage_holding_days=7&min_last_12_month_profit=99&min_traders_per_week=2&max_daily_drawdown=10&min_avarage_profit_per_trade=5&sorted_column=last_12_months_profit_in_percent&sorting_order=down" >Raising</a>
-        | <a href="?performance_group=stellar&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=500&min_traders_per_week=4&max_daily_drawdown=30&min_avarage_profit_per_trade=10&sorted_column=avg_profit_per_trade_among_all_trades&sorting_order=down" >Stellar</a>
-        | <a href="?performance_group=most_copied&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=50&min_traders_per_week=3&max_daily_drawdown=15&min_avarage_profit_per_trade=2&sorted_column=number_of_copiers&sorting_order=down" >Most Copied</a>
-      </div>
-    </div>
-    
-    
-    <table class='table table-striped' >
-      <thead>
-        <tr>
-          <%= sortable_th('Trader', 'nickname', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-          <%= sortable_th('A.P. P.Trade', 'avg_profit_per_trade_among_all_trades', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-          <%= sortable_th('T P.Week', 'trades_per_week', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-          <%= sortable_th('12 M.Profit', 'last_12_months_profit_in_percent', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-          <%= sortable_th('A.H. Days', 'avarage_holding_days', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-          <th>Drawdowns</th>
-          <%= sortable_th('Risk Score', 'risk_score', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-          <%= sortable_th('Copiers', 'number_of_copiers', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-        </tr>
-      </thead>
-      <tbody>
-        <% @traders.each do |trader| %>
-          <tr>
-            <td><%= trader.nickname %></td>
-            <td><%= trader.avg_profit_per_trade_among_all_trades %></td>
-            <td><%= trader.trades_per_week %></td>
-            <td><%= trader.last_12_months_profit_in_percent %></td>
-            <td><%= trader.avarage_holding_days %></td>
-            <td>
-              <%= trader.max_daily_drawdown %>|<%= trader.max_weekly_drawdown %>|<%= trader.max_yearly_drawdown %>
-            </td>
-            <td><%= trader.risk_score %></td>
-            <td><%= trader.number_of_copiers %></td>
-          </tr>
+<div class='well' >
+  <form class="form-inline" id='search_form'>
+    <div class="form-group">
+      <label>Group</label>
+      <select name='performance_group' class='form-control' >
+        <option <%= option_val('', @search_params[:max_risk]) %> > -- Group -- </option>
+        <% Trader::PERFORMANCE_GROUPS.each_pair do |group, name| %>
+          <option <%= option_val(group, @search_params[:performance_group]) %> ><%= name %></option>
         <% end %>
-      </tbody>
-    </table>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Ma.Risk</label>
+      <select name='max_risk' class='form-control' >
+        <option <%= option_val(0, @search_params[:max_risk]) %> > -- Max Risk -- </option>
+        <% (1..10).each do |risk| %>
+          <option <%= option_val(risk, @search_params[:max_risk].to_i) %> ><%= risk %></option>
+        <% end %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Ma. Holding Days</label>
+      <input name='max_avarage_holding_days' value='<%= @search_params[:max_avarage_holding_days] %>' class='form-control' style='width: 4em' />
+    </div>
+    <div class="form-group">
+      <label>Mi.12 M.Profit</label>
+      <input name='min_last_12_month_profit' value='<%= @search_params[:min_last_12_month_profit] %>' class='form-control' style='width: 4em' />
+    </div>
+    <div class="form-group">
+      <label>Mi. T P.Week</label>
+      <input name='min_traders_per_week' value='<%= @search_params[:min_traders_per_week] %>' class='form-control' style='width: 4em' />
+    </div>
+    <div class="form-group">
+      <label>Ma. Y.Drawdown</label>
+      <input name='max_yearly_drawdown' value='<%= @search_params[:max_yearly_drawdown] %>' class='form-control' style='width: 4em' />
+    </div>
+    <div class="form-group">
+      <label>Mi.P P.Trade</label>
+      <input name='min_avarage_profit_per_trade' value='<%= @search_params[:min_avarage_profit_per_trade] %>' class='form-control' style='width: 4em' />
+    </div>
+    <div class="form-group">
+      <label>Ma. Cryptos</label>
+      <input name='max_trades_in_cryptos_in_percent' value='<%= @search_params[:max_trades_in_cryptos_in_percent] %>' class='form-control' style='width: 4em' />
+    </div>
+    <div class="form-group">
+      <label>Exc. Perf</label>
+      <select name="excluded_monitored_performance" class='form-control' >
+        <option value='' > -- Monitored Performance -- </option>
+        <% Trader::MONITORED_PERFORMANCES.each do |key, text| %>
+          <option value="<%= key %>" <%= @search_params[:excluded_monitored_performance]== key ? 'selected' : '' %> ><%= text %></option>
+        <% end %>
+      </select>
+    </div>
+    <input type='hidden' id='sorted_column' name='sorted_column' value='<%= @search_params[:sorted_column] || 'avg_profit_per_trade_among_all_trades' %>' />
+    <input type='hidden' id='sorting_order' name='sorting_order' value='<%= @search_params[:sorting_order] || 'up' %>' />
     
-    <strong>Total</strong>: <%= @traders.count %>
+    <button type="submit" class="btn btn-primary">
+      <i class='glyphicon glyphicon-search'></i>
+    </button>
+    
+  </form>
   
+  <div style='margin-top: 0.5em'>
+    <a href="?performance_group=raising&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=100&min_traders_per_week=2&max_yearly_drawdown=40&min_avarage_profit_per_trade=5&max_trades_in_cryptos_in_percent=30&excluded_monitored_performance=bad&sorted_column=last_12_months_profit_in_percent&sorting_order=down" >Raising</a>
+    | <a href="?performance_group=stellar&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=400&min_traders_per_week=2&max_yearly_drawdown=40&min_avarage_profit_per_trade=10&max_trades_in_cryptos_in_percent=30&excluded_monitored_performance=bad&sorted_column=avg_profit_per_trade_among_all_trades&sorting_order=down" >Stellar</a>
+    | <a href="?performance_group=most_copied&max_risk=8&max_avarage_holding_days=21&min_last_12_month_profit=50&min_traders_per_week=2&max_yearly_drawdown=40&min_avarage_profit_per_trade=2&max_trades_in_cryptos_in_percent=30&excluded_monitored_performance=bad&sorted_column=number_of_copiers&sorting_order=down" >Most Copied</a>
   </div>
+  
 </div>
+
+
+<table class='table table-striped' >
+  <thead>
+    <tr>
+      <%= sortable_th('Trader', 'nickname', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+      <%= sortable_th('A.P. P.Trade', 'avg_profit_per_trade_among_all_trades', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+      <%= sortable_th('T P.Week', 'trades_per_week', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+      <%= sortable_th('12 M.Profit', 'last_12_months_profit_in_percent', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+      <%= sortable_th('A.H. Days', 'avarage_holding_days', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+      <th>Drawdowns</th>
+      <%= sortable_th('Risk Score', 'risk_score', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+      <%= sortable_th('Copiers', 'number_of_copiers', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
+      <th> Perf </th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @traders.each do |trader| %>
+      <tr>
+        <td><%= trader.nickname %></td>
+        <td><%= trader.avg_profit_per_trade_among_all_trades %></td>
+        <td><%= trader.trades_per_week %></td>
+        <td><%= trader.last_12_months_profit_in_percent %></td>
+        <td><%= trader.avarage_holding_days %></td>
+        <td>
+          <%= trader.max_daily_drawdown %>|<%= trader.max_weekly_drawdown %>|<%= trader.max_yearly_drawdown %>
+        </td>
+        <td><%= trader.risk_score %></td>
+        <td><%= trader.number_of_copiers %></td>
+        <td><%= trader.monitored_performance %></td>
+        <td>
+          <a clas='btn btn-primary' href="<%= edit_trader_path(trader.trader_id) %>" >Edit</a>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<strong>Total</strong>: <%= @traders.count %>

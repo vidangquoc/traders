@@ -4,12 +4,14 @@ class TradersController < ApplicationController
     
     @search_params = params.slice(
       :performance_group,
+      :excluded_monitored_performance,
       :max_risk,
       :max_avarage_holding_days,
       :min_last_12_month_profit,
       :min_traders_per_week,
-      :max_daily_drawdown,
+      :max_yearly_drawdown,
       :min_avarage_profit_per_trade,
+      :max_trades_in_cryptos_in_percent,
       :sorted_column,
       :sorting_order
     )
@@ -22,39 +24,51 @@ class TradersController < ApplicationController
     render json: find_traders({include_trade_in_people: true}).map(&:nickname)
   end
   
-  def update
-    
-    error_messages = []
-    data = params[:data]
-    
-    data.each do |item|
-      
-      begin
-        
-        trader_nickname = item['nickname']
-        risk_score = item['risk_score']
-        
-        trader = Trader.find_by(nickname: trader_nickname)
-        
-        if trader.nil?
-          trader = Trader.create!(nickname: trader_nickname)
-        end
-        
-        trader.update! risk_score: risk_score
-        
-      rescue Exception => e
-        error_messages.push( trader_nickname + " : " + e.message )
-      end
-    
-    end
-  
-    if error_messages.count == 0
-      render json: {}
-    else
-      render json: error_messages, status: :unprocessable_entity
-    end
-    
+  def edit
+    @trader = Trader.find( params[:id] )
   end
+  
+  def update
+    @trader = Trader.find( params[:id] )
+    @trader.attributes = trader_params
+    @trader.save!
+    render "edit"
+  end
+  
+  
+  #def update
+  #  
+  #  error_messages = []
+  #  data = params[:data]
+  #  
+  #  data.each do |item|
+  #    
+  #    begin
+  #      
+  #      trader_nickname = item['nickname']
+  #      risk_score = item['risk_score']
+  #      
+  #      trader = Trader.find_by(nickname: trader_nickname)
+  #      
+  #      if trader.nil?
+  #        trader = Trader.create!(nickname: trader_nickname)
+  #      end
+  #      
+  #      trader.update! risk_score: risk_score
+  #      
+  #    rescue Exception => e
+  #      error_messages.push( trader_nickname + " : " + e.message )
+  #    end
+  #  
+  #  end
+  #
+  #  if error_messages.count == 0
+  #    render json: {}
+  #  else
+  #    render json: error_messages, status: :unprocessable_entity
+  #  end
+  #  
+  #end
   
   def monitored_traders
     render json: Trader.where(is_monitored: true).to_a
@@ -66,12 +80,14 @@ class TradersController < ApplicationController
     
     conditions = " AND trader_statistics.trades_in_people_in_percent < 10 " if search_params[:include_trade_in_people].blank?
     conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
+    conditions += " AND traders.monitored_performance <>'#{search_params[:excluded_monitored_performance]}' " if !search_params[:excluded_monitored_performance].blank?
     conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if search_params[:max_risk].to_i != 0
     conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
     conditions += " AND trader_statistics.last_12_months_profit_in_percent >= #{search_params[:min_last_12_month_profit]}" if !search_params[:min_last_12_month_profit].blank?
     conditions += " AND trader_statistics.trades_per_week >= #{search_params[:min_traders_per_week]} " if !search_params[:min_traders_per_week].blank?
-    conditions += " AND trader_statistics.max_daily_drawdown <= #{search_params[:max_daily_drawdown]} " if !search_params[:max_daily_drawdown].blank?
-    conditions += " AND trader_statistics.avg_profit_per_trade_among_all_trades >= #{search_params[:min_avarage_profit_per_trade]} " if !search_params[:min_avarage_profit_per_trade].blank? 
+    conditions += " AND trader_statistics.max_yearly_drawdown <= #{search_params[:max_yearly_drawdown]} " if !search_params[:max_yearly_drawdown].blank?
+    conditions += " AND trader_statistics.avg_profit_per_trade_among_all_trades >= #{search_params[:min_avarage_profit_per_trade]} " if !search_params[:min_avarage_profit_per_trade].blank?
+    conditions += " AND trader_statistics.trades_in_cryptos_in_percent <= #{search_params[:max_trades_in_cryptos_in_percent]} " if !search_params[:max_trades_in_cryptos_in_percent].blank? 
     
     order = ''
     if !search_params[:sorted_column].blank?
@@ -80,7 +96,7 @@ class TradersController < ApplicationController
     end
     
     sql = <<-HEREDOC
-      SELECT traders.nickname, trader_statistics.*  FROM
+      SELECT traders.*, trader_statistics.*  FROM
       traders
       INNER JOIN
       (
@@ -105,6 +121,10 @@ class TradersController < ApplicationController
     
     return Trader.find_by_sql(sql).to_a
     
+  end
+  
+  def trader_params
+    params.require(:trader).permit(:nickname, :monitored_performance)
   end
   
 end

@@ -6,6 +6,12 @@ class Trader < ActiveRecord::Base
     'raising' => 'Raising',
   }
   
+  MONITORED_PERFORMANCES = {
+    'excellant' => 'Excellant',
+    'good' => 'Good',
+    'bad' => 'Bad',
+  }
+  
   has_one :trader_value
   
   validates :nickname, {

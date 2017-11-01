@@ -1,0 +1,28 @@
+<%= form_for @trader, html: {class: "form-horizontal"} do |f| %>
+  
+  <div class='form-group' >
+    <%= f.label :nickname, "class" => "col-md-4 control-label" %>
+    <div class="col-md-4">
+      <%= f.text_field :nickname, class: 'form-control input-md', placeholder: 'Nick Name', readonly: true %>
+      <span class="help-block"></span>  
+    </div>
+  </div>
+    
+  <div class='form-group' >
+    <%= f.label :monitored_performance, "class" => "col-md-4 control-label" %>
+    <div class="col-md-4">
+      <%= f.select :monitored_performance, Trader::MONITORED_PERFORMANCES.map{|key, text| [text, key]} , {}, class: 'form-control input-md' %>
+      <span class="help-block"></span>  
+    </div>
+  </div>
+    
+  <div class='form-group' >
+    <div class="col-md-4 col-md-offset-4">
+      <button class="btn btn-primary" >Update</button> 
+      <a href="/traders" class="btn btn-default">
+        Back
+      </a>
+    </div>
+  <div>
+    
+<% end %>
