@@ -133,7 +133,7 @@ class TradersController < ApplicationController
       if( group == 'good' ) then
         " AND traders.monitored_performance IN ('good', 'excellant') ";
       else
-        " AND traders.monitored_performance IN ('bad', 'unknown') ";
+        " AND traders.monitored_performance IN ('bad', 'unknown', 'unable_to_copied') ";
       end
     end
   end

@@ -10,7 +10,8 @@ class Trader < ActiveRecord::Base
     'excellant' => 'Excellant',
     'good' => 'Good',
     'bad' => 'Bad',
-    'unknown' => 'Unknown'
+    'unknown' => 'Unknown',
+    'unable_to_copied' => 'Unable to Copy',
   }
   
   has_one :trader_value
