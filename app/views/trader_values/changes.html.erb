@@ -1,4 +1,7 @@
+<% index = 1 %>
+<div class='row' >
 <% @changes.each do |period, data| %>
+
   <div class='col-md-3'>
     <h3><%= period %></h3>
     <table class='table table-striped' style='width: auto'>
@@ -35,4 +38,13 @@
       </tbody>
     </table>
   </div>
+
+  <% if index % 4 == 0 %>
+  </div>
+  <div class='row'>
+  <% end %>
+
+  <% index += 1 %>
+
 <% end %>
+</div>

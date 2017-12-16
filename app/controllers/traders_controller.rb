@@ -37,6 +37,13 @@ class TradersController < ApplicationController
     render "edit"
   end
   
+  def fix_data
+    Trader.where(is_monitored: true).each do |trader|
+      trader.fix_data
+    end
+    render text: 'Fixed!'
+  end
+  
   
   #def update
   #  

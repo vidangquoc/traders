@@ -65,6 +65,7 @@ Rails.application.routes.draw do
       post :update
       get :monitored_traders
       get :all_nicknames
+      get :fix_data
     end
   end
   

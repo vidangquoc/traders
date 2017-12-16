@@ -12,4 +12,8 @@ class TraderValue < ActiveRecord::Base
   
   belongs_to :trader
   
+  def duplicate(in_date)
+    TraderValue.create!({trader_id: self.trader_id, in_date: in_date, the_value: self.the_value});
+  end
+  
 end

@@ -62,8 +62,9 @@ class TraderValuesController < ApplicationController
       "One Week" => get_value_changes(end_date - 1.week, end_date),
       "Two Week" => get_value_changes(end_date - 2.weeks, end_date),
       "One Month" => get_value_changes(end_date - 1.month, end_date),
-      "Two Month" => get_value_changes(end_date - 2.month, end_date),
-      "Three Month" => get_value_changes(end_date - 3.month, end_date),
+      "Two Months" => get_value_changes(end_date - 2.month, end_date),
+      "Three Months" => get_value_changes(end_date - 3.month, end_date),
+      "Four Months" => get_value_changes(end_date - 4.month, end_date),
     }
 
   end
