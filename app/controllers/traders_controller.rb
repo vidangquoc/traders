@@ -4,7 +4,7 @@ class TradersController < ApplicationController
     
     @search_params = params.slice(
       :performance_group,
-      :excluded_monitored_performance,
+      :monitored_performance,
       :max_risk,
       :max_avarage_holding_days,
       :min_last_12_month_profit,
@@ -26,6 +26,7 @@ class TradersController < ApplicationController
   end
   
   def edit
+    session[:return_url] = params[:return].blank? ? "/traders" : params[:return];
     @trader = Trader.find( params[:id] )
   end
   
@@ -81,7 +82,7 @@ class TradersController < ApplicationController
     
     conditions = " AND trader_statistics.trades_in_people_in_percent < 10 " if search_params[:include_trade_in_people].blank?
     conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
-    conditions += " AND traders.monitored_performance <>'#{search_params[:excluded_monitored_performance]}' " if !search_params[:excluded_monitored_performance].blank?
+    conditions += monitored_performance_search_condition(search_params[:monitored_performance]);
     conditions += " AND traders.is_monitored = #{search_params[:is_monitored] == '1' ? 'TRUE' : 'FALSE' } " if !search_params[:is_monitored].blank?
     conditions += " AND trader_statistics.risk_score <= '#{search_params[:max_risk]}' " if search_params[:max_risk].to_i != 0
     conditions += " AND trader_statistics.avarage_holding_days <= '#{search_params[:max_avarage_holding_days]}' " if !search_params[:max_avarage_holding_days].blank?
@@ -123,6 +124,18 @@ class TradersController < ApplicationController
     
     return Trader.find_by_sql(sql).to_a
     
+  end
+  
+  def monitored_performance_search_condition( group )
+    if group.blank? then
+      "";
+    else
+      if( group == 'good' ) then
+        " AND traders.monitored_performance IN ('good', 'excellant') ";
+      else
+        " AND traders.monitored_performance IN ('bad', 'unknown') ";
+      end
+    end
   end
   
   def trader_params

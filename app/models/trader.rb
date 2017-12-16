@@ -10,6 +10,7 @@ class Trader < ActiveRecord::Base
     'excellant' => 'Excellant',
     'good' => 'Good',
     'bad' => 'Bad',
+    'unknown' => 'Unknown'
   }
   
   has_one :trader_value
