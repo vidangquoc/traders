@@ -87,7 +87,8 @@ class TradersController < ApplicationController
   
   def find_traders(search_params = {})
     
-    conditions = " AND trader_statistics.trades_in_people_in_percent < 10 " if search_params[:include_trade_in_people].blank?
+    conditions = "";
+    conditions += " AND trader_statistics.trades_in_people_in_percent < 10 " if search_params[:include_trade_in_people].blank?
     conditions += " AND traders.performance_group = '#{search_params[:performance_group]}' " if !search_params[:performance_group].blank?
     conditions += monitored_performance_search_condition(search_params[:monitored_performance]);
     conditions += " AND traders.is_monitored = #{search_params[:is_monitored] == '1' ? 'TRUE' : 'FALSE' } " if !search_params[:is_monitored].blank?
