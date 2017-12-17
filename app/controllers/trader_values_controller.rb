@@ -14,6 +14,7 @@ class TraderValuesController < ApplicationController
         performance_group = item['performance_group']
         date = Date.parse(item['date']) rescue nil
         value = item['value']
+        profit = item['profit']
         trader_nicknames.push(trader_nickname);
         
         trader = Trader.find_by(nickname: trader_nickname)
@@ -26,10 +27,10 @@ class TraderValuesController < ApplicationController
         
         trader_value = TraderValue.find_by({trader_id: trader.id, in_date: date})
         if trader_value
-          trader_value.update! the_value: value
+          trader_value.update! the_value: value, profit: profit
           trader_value.touch
         else
-          TraderValue.create!({trader_id: trader.id, in_date: date, the_value: value})
+          TraderValue.create!({trader_id: trader.id, in_date: date, the_value: value, profit: profit})
         end
         
       rescue Exception => e
@@ -81,9 +82,9 @@ class TraderValuesController < ApplicationController
         #trader value changes
         SELECT 
           end_date_values.trader_id, 
-          end_date_values.the_value AS end_value, 
-          start_date_values.the_value AS start_value,
-          (end_date_values.the_value - start_date_values.the_value)*100/start_date_values.the_value AS value_change  
+          end_date_values.profit AS end_profit, 
+          start_date_values.profit AS start_profit,
+          (end_date_values.profit - start_date_values.profit)*100/start_date_values.the_value AS value_change  
         FROM
         (
           SELECT * FROM trader_values WHERE in_date = '#{end_date.to_s(:db)}'

@@ -63,11 +63,12 @@
     $('ui-table-body a.ui-table-row').each(function(){
       var $row = $(this);
       var nickname = $.trim( $row.find('div.table-first-name').html() );
+      var profit = parseFloatNumber( $row.find('ui-table-body-slot ui-table-cell:nth-child(4) span.i-ptc-rate-value') );
       var value = parseFloatNumber( $row.find('ui-table-body-slot ui-table-cell:nth-child(6) span.i-ptc-rate-value') );
-      traders.push({nickname: nickname, date: format_today(), value: value});
+      traders.push({nickname: nickname, date: format_today(), profit: profit, value: value});
     });
     
-    //console.log(JSON.stringify(traders));
+    console.log(JSON.stringify(traders));
     
     return traders;
   };

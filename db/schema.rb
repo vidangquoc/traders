@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20171101062300) do
+ActiveRecord::Schema.define(version: 20171217083416) do
 
   create_table "trader_statistics", force: :cascade do |t|
     t.integer  "trader_id",                             limit: 4
@@ -48,6 +48,7 @@ ActiveRecord::Schema.define(version: 20171101062300) do
     t.date     "in_date"
     t.decimal  "the_value",            precision: 10, scale: 2
     t.datetime "updated_at"
+    t.decimal  "profit",               precision: 10
   end
 
   create_table "traders", force: :cascade do |t|
