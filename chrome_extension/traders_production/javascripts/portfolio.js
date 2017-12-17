@@ -58,6 +58,7 @@
       $tr = $("<tr>");
       $("<td style='vertical-align: middle' >").html(trader.nickname).appendTo($tr);
       $("<td style='vertical-align: middle' >").html(trader.value).appendTo($tr);
+      $("<td style='vertical-align: middle' >").html(trader.profit).appendTo($tr);
       $("<td>").append( build_performance_group_select_list(trader) ).appendTo($tr);
       $tr.appendTo( $('tbody') );
     }
