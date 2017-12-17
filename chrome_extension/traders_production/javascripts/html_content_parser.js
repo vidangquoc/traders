@@ -67,10 +67,26 @@
       var value = parseFloatNumber( $row.find('ui-table-body-slot ui-table-cell:nth-child(6) span.i-ptc-rate-value') );
       traders.push({nickname: nickname, date: format_today(), profit: profit, value: value});
     });
-    
-    console.log(JSON.stringify(traders));
+    //console.log(JSON.stringify(traders));
     
     return traders;
+  };
+  
+  window.detect_wrong_statistics_on_porfolio = function(){
+    var has_wron_statistic = false;
+    $('ui-table-body a.ui-table-row').each(function(){
+      var $row = $(this);
+      var nickname = $.trim( $row.find('div.table-first-name').html() );
+      var profit = parseFloatNumber( $row.find('ui-table-body-slot ui-table-cell:nth-child(4) span.i-ptc-rate-value') );
+      var value = parseFloatNumber( $row.find('ui-table-body-slot ui-table-cell:nth-child(6) span.i-ptc-rate-value') );
+      var diff = (1000 + profit - value).toFixed(2);
+      if( Math.abs(diff) > 30 && nickname != 'TrendingR7'){
+        $row.find('ui-table-body-slot ui-table-cell:nth-child(6) span.i-ptc-rate-value').append(' (<span style="color: red"> ' + diff + ' </span>)');
+        has_wron_statistic = true;
+      }
+    });
+    
+    return has_wron_statistic;
   };
   
   var calculate_avarage_profit_per_trade_among_all_trades = function(statistic){
