@@ -106,7 +106,7 @@ class TradersController < ApplicationController
     end
     
     sql = <<-HEREDOC
-      SELECT traders.*, trader_statistics.*  FROM
+      SELECT traders.id, traders.nickname, traders.monitored_performance, trader_statistics.*  FROM
       traders
       INNER JOIN
       (

@@ -83,10 +83,10 @@
       <%= sortable_th('T P.Week', 'trades_per_week', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
       <%= sortable_th('12 M.Profit', 'last_12_months_profit_in_percent', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
       <%= sortable_th('A.H. Days', 'avarage_holding_days', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-      <th>Drawdowns</th>
+      <%= sortable_th('Drawdowns', 'max_yearly_drawdown', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
       <%= sortable_th('Risk Score', 'risk_score', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
       <%= sortable_th('Copiers', 'number_of_copiers', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
-      <th> Perf </th>
+      <%= sortable_th('Perf', 'monitored_performance', @search_params[:sorted_column], @search_params[:sorting_order] ) %>
       <th></th>
     </tr>
   </thead>
