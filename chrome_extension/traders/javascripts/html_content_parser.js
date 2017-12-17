@@ -87,7 +87,8 @@
   
   var extract_number = function(text){
     text = text || '';
-    var match = text.match(/([0-9]+\,*\.?[0-9]+)|([0-9]+)/) || ['0.0'];
+    text = text.replace('$', '');
+    var match = text.match(/-?([0-9]+\,*\.?[0-9]+)|([0-9]+)/) || ['0.0'];
     return match[0];
   };
   
@@ -158,7 +159,6 @@
   var parseFloatNumber = function($element){
     var text = $element.text();
     text = extract_number(text);
-    console.log(text);
     text = text.replace(',', '');
     return parseFloat(text, 10);
   };
