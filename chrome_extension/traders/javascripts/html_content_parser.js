@@ -67,7 +67,7 @@
       var value = parseFloatNumber( $row.find('ui-table-body-slot ui-table-cell:nth-child(6) span.i-ptc-rate-value') );
       traders.push({nickname: nickname, date: format_today(), profit: profit, value: value});
     });
-    //console.log(JSON.stringify(traders));
+    console.log(JSON.stringify(traders));
     
     return traders;
   };
